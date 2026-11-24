@@ -238,27 +238,36 @@ function playCssAnimationCycles(root, onFinish, shouldRepeat) {
   return { cancel, isPending: pending.size > 0 };
 }
 
+function setSmilAnimations(root, shouldPlay) {
+  // Nested SVGs have independent SMIL clocks (for example, magnitude's zoom).
+  for (const svg of [root, ...root.querySelectorAll("svg")]) {
+    if (shouldPlay) {
+      svg.unpauseAnimations?.();
+    } else {
+      svg.pauseAnimations?.();
+      svg.setCurrentTime?.(0);
+    }
+  }
+}
+
 function playSvgAnimation(root) {
-  root.unpauseAnimations?.();
+  setSmilAnimations(root, true);
   setCssAnimations(root, true);
 }
 
 function resetSvgAnimation(root) {
-  root.pauseAnimations?.();
-  root.setCurrentTime?.(0);
+  setSmilAnimations(root, false);
   setCssAnimations(root, false);
 }
 
 function finishSvgAnimationCycle(root, onFinish) {
   const result = finishCssAnimationCycles(root, () => {
-    root.pauseAnimations?.();
-    root.setCurrentTime?.(0);
+    setSmilAnimations(root, false);
     onFinish();
   });
 
   if (!result.isPending) {
-    root.pauseAnimations?.();
-    root.setCurrentTime?.(0);
+    setSmilAnimations(root, false);
   }
 
   return result;
@@ -266,21 +275,19 @@ function finishSvgAnimationCycle(root, onFinish) {
 
 function playSvgAnimationCycle(root, onFinish, shouldRepeat) {
   resetSvgAnimation(root);
-  root.unpauseAnimations?.();
+  setSmilAnimations(root, true);
 
   const result = playCssAnimationCycles(
     root,
     () => {
-      root.pauseAnimations?.();
-      root.setCurrentTime?.(0);
+      setSmilAnimations(root, false);
       onFinish();
     },
     shouldRepeat,
   );
 
   if (!result.isPending) {
-    root.pauseAnimations?.();
-    root.setCurrentTime?.(0);
+    setSmilAnimations(root, false);
   }
 
   return result;

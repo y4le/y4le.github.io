@@ -11,12 +11,15 @@ site:
 # project in projects.yaml are reported and ignored.
 order:
   - graphtv
+  - weather
   - textTrends
   - metrainome
   - eldrow
   - magnitude
   - worlds
   - elements
+  - lilt
+  - bouncerto
   - spectral
   - feedback
   - time

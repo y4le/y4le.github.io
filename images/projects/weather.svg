@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="weather-card" viewBox="0 0 1618 1000" role="img" aria-labelledby="weather-card-title weather-card-description">
+  <title id="weather-card-title">weather</title>
+  <desc id="weather-card-description">The weather wordmark between one day of weather scrolling past a fixed Now line: hourly conditions and temperature warm through the afternoon above, and an evening shower's chance and rain rate fade into a dry night below.</desc>
+  <style>
+    #weather-card {
+      color-scheme: light dark;
+      --ink: light-dark(#1a1814, #e8e3d5);
+      --muted: light-dark(#676254, #aaa495);
+      --rule: light-dark(#d1cbbc, #35342e);
+      --night: light-dark(rgb(26 24 20 / 0.055), rgb(232 227 213 / 0.055));
+      --night-band: light-dark(rgb(36 74 96 / 0.13), rgb(131 187 200 / 0.11));
+      --day-band: light-dark(rgb(162 78 32 / 0.08), rgb(235 161 109 / 0.07));
+      --temp: light-dark(#a24e20, #eba16d);
+      --rain: light-dark(#246a7b, #83bbc8);
+      --now: light-dark(#c1432e, #d9644d);
+    }
+    #weather-card[data-color-scheme="light"] { color-scheme: only light; }
+    #weather-card[data-color-scheme="dark"] { color-scheme: only dark; }
+    #weather-card .wx-wordmark { fill: var(--ink); font-family: Geist, Inter, 'Helvetica Neue', Arial, sans-serif; font-size: 236px; font-weight: 720; letter-spacing: -0.06em; }
+    #weather-card .wx-day { animation: wx-day 10s linear infinite; }
+    @keyframes wx-day { from { transform: translateX(0); } to { transform: translateX(-1618px); } }
+    @media (prefers-reduced-motion: reduce) { #weather-card .wx-day { animation: none; } }
+    /* Tile content renders inside use shadow trees, which descendant selectors
+       cannot reach; style it with direct class selectors. Custom properties
+       inherit from the root across that boundary. */
+    .wx-mono { font-family: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .wx-hour { fill: var(--muted); }
+    .wx-temp-label { fill: var(--temp); }
+    .wx-rain-label { fill: var(--rain); }
+    .wx-day-band { fill: var(--day-band); }
+    .wx-night-band { fill: var(--night-band); }
+    .wx-night { fill: var(--night); }
+    #weather-card .wx-rule { fill: none; stroke: var(--rule); stroke-width: 2; }
+    #weather-card .wx-now { fill: none; stroke: var(--now); stroke-width: 4.5; }
+    #weather-card .wx-now-cap { fill: var(--now); }
+    .wx-ic { fill: none; stroke: var(--muted); stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; }
+    .wx-temp { fill: none; stroke: var(--temp); stroke-width: 6; stroke-linecap: butt; stroke-linejoin: round; }
+    .wx-feels { fill: none; stroke: var(--temp); stroke-width: 2.5; stroke-dasharray: 8 8; stroke-opacity: .55; }
+    .wx-chance-fill { fill: var(--rain); fill-opacity: .14; stroke: none; }
+    .wx-chance-edge { fill: none; stroke: var(--rain); stroke-width: 2.8; stroke-dasharray: 10 8; stroke-opacity: .85; }
+    .wx-rain-fill { fill: var(--rain); fill-opacity: .15; stroke: none; }
+    .wx-rain-line { fill: none; stroke: var(--rain); stroke-width: 5.5; stroke-linecap: butt; stroke-linejoin: round; }
+    .wx-streaks { fill: none; stroke: var(--rain); stroke-width: 2.2; stroke-opacity: .36; stroke-linecap: round; }
+  </style>
+  <defs>
+    <clipPath id="weather-card-frame"><path d="M0 0H1618V1000H0Z"/></clipPath>
+    <clipPath id="weather-card-rain-clip"><path d="M0 676C22.5 676 44.9 676 67.4 676C89.9 676 112.4 676 134.8 676C157.3 676 179.8 676 202.3 676C224.7 676 247.2 676 269.7 676C292.1 676 314.6 676 337.1 676C359.6 676 382 676 404.5 676C427 676 449.4 674.3 471.9 676C494.4 677.7 516.9 675.1 539.3 686.4C561.8 697.6 584.3 720.9 606.8 743.3C629.2 765.7 651.7 810.6 674.2 820.9C696.6 831.3 719.1 815.8 741.6 805.4C764.1 795.1 786.5 774.4 809 758.8C831.5 743.3 853.9 724.3 876.4 712.2C898.9 700.2 921.4 692.4 943.8 686.4C966.3 680.3 988.8 677.7 1011.3 676C1033.7 674.3 1056.2 676 1078.7 676C1101.1 676 1123.6 676 1146.1 676C1168.6 676 1191 676 1213.5 676C1236 676 1258.4 676 1280.9 676C1303.4 676 1325.9 676 1348.3 676C1370.8 676 1393.3 676 1415.8 676C1438.2 676 1460.7 676 1483.2 676C1505.6 676 1528.1 676 1550.6 676C1573.1 676 1595.5 676 1618 676V676H0Z"/></clipPath>
+    <mask id="weather-card-sun-cut" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+      <rect width="24" height="24" fill="#fff"/>
+      <g transform="translate(2.53 3.4) scale(.82)">
+        <path d="M6.5 15.8a3.8 3.8 0 1 1-.3-7.6 5.5 5.5 0 0 1 10.4-.6 4.2 4.2 0 0 1 1 8.2Z" fill="#000" stroke="#000" stroke-width="2.2"/>
+      </g>
+    </mask>
+    <g id="weather-card-ic-sun" class="wx-ic">
+      <circle cx="12" cy="11.6" r="4.1"/>
+      <path d="M12 2v2M12 19.2v2M2.4 11.6h2m15.2 0h2M5.2 4.8l1.5 1.5m10.6 10.6 1.5 1.5M5.2 18.4l1.5-1.5M17.3 6.3l1.5-1.5"/>
+    </g>
+    <g id="weather-card-ic-partly" class="wx-ic">
+      <g mask="url(#weather-card-sun-cut)" transform="translate(.5 .4) scale(.68)">
+        <circle cx="12" cy="11.6" r="4.1"/>
+        <path d="M12 2v2M12 19.2v2M2.4 11.6h2m15.2 0h2M5.2 4.8l1.5 1.5m10.6 10.6 1.5 1.5M5.2 18.4l1.5-1.5M17.3 6.3l1.5-1.5"/>
+      </g>
+      <g transform="translate(2.53 3.4) scale(.82)">
+        <path d="M6.5 15.8a3.8 3.8 0 1 1-.3-7.6 5.5 5.5 0 0 1 10.4-.6 4.2 4.2 0 0 1 1 8.2Z"/>
+      </g>
+    </g>
+    <g id="weather-card-ic-cloud" class="wx-ic">
+      <g transform="translate(.45 0)">
+        <path d="M6.5 15.8a3.8 3.8 0 1 1-.3-7.6 5.5 5.5 0 0 1 10.4-.6 4.2 4.2 0 0 1 1 8.2Z"/>
+      </g>
+    </g>
+    <g id="weather-card-ic-rain" class="wx-ic">
+      <g transform="translate(1.6 .4) scale(.9)">
+        <path d="M6.5 15.8a3.8 3.8 0 1 1-.3-7.6 5.5 5.5 0 0 1 10.4-.6 4.2 4.2 0 0 1 1 8.2Z"/>
+      </g>
+      <path d="M8.1 17.4l-1.4 3.6M12.7 17.4l-1.4 3.6M17.3 17.4l-1.4 3.6"/>
+    </g>
+    <g id="weather-card-ic-light-rain" class="wx-ic">
+      <g transform="translate(1.6 .4) scale(.9)">
+        <path d="M6.5 15.8a3.8 3.8 0 1 1-.3-7.6 5.5 5.5 0 0 1 10.4-.6 4.2 4.2 0 0 1 1 8.2Z"/>
+      </g>
+      <path d="M9.2 17.4l-1.4 3M16.2 17.4l-1.4 3"/>
+    </g>
+    <g id="weather-card-ic-moon" class="wx-ic">
+      <path d="M15.9 3.1a8.9 8.9 0 1 0 4.9 13.6A7.5 7.5 0 0 1 15.9 3.1Z"/>
+    </g>
+
+    <g id="weather-card-day">
+      <path class="wx-day-band" d="M101 102H910V180H101Z"/>
+      <path class="wx-night-band" d="M0 102H101V180H0ZM910 102H1618V180H910Z"/>
+      <path class="wx-night" d="M0 180H101V405H0ZM910 180H1618V405H910ZM0 676H101V902H0ZM910 676H1618V902H910Z"/>
+      <text class="wx-mono wx-hour" x="101" y="84" text-anchor="middle" font-size="34">6a</text>
+      <use href="#weather-card-ic-sun" transform="translate(71.0 111) scale(2.5)"/>
+      <text class="wx-mono wx-hour" x="303.3" y="84" text-anchor="middle" font-size="34">9a</text>
+      <use href="#weather-card-ic-sun" transform="translate(273.3 111) scale(2.5)"/>
+      <text class="wx-mono wx-hour" x="505.5" y="84" text-anchor="middle" font-size="34">12p</text>
+      <use href="#weather-card-ic-partly" transform="translate(475.5 111) scale(2.5)"/>
+      <text class="wx-mono wx-hour" x="707.8" y="84" text-anchor="middle" font-size="34">3p</text>
+      <use href="#weather-card-ic-cloud" transform="translate(677.8 111) scale(2.5)"/>
+      <text class="wx-mono wx-hour" x="910" y="84" text-anchor="middle" font-size="34">6p</text>
+      <use href="#weather-card-ic-rain" transform="translate(880.0 111) scale(2.5)"/>
+      <text class="wx-mono wx-hour" x="1112.3" y="84" text-anchor="middle" font-size="34">9p</text>
+      <use href="#weather-card-ic-light-rain" transform="translate(1082.3 111) scale(2.5)"/>
+      <text class="wx-mono wx-hour" x="1314.5" y="84" text-anchor="middle" font-size="34">12a</text>
+      <use href="#weather-card-ic-moon" transform="translate(1284.5 111) scale(2.5)"/>
+      <text class="wx-mono wx-hour" x="1516.8" y="84" text-anchor="middle" font-size="34">3a</text>
+      <use href="#weather-card-ic-moon" transform="translate(1486.8 111) scale(2.5)"/>
+      <path class="wx-feels" d="M0 359.7C22.5 357.6 44.9 354.3 67.4 350.2C89.9 346.1 112.4 340.4 134.8 335.1C157.3 329.7 179.8 324 202.3 318C224.7 312 247.2 305.1 269.7 299.1C292.1 293.1 314.6 287.1 337.1 282.1C359.6 277 382 272.6 404.5 268.8C427 265 449.4 261.6 471.9 259.3C494.4 257.1 516.9 253.5 539.3 255.6C561.8 257.6 584.3 265.5 606.8 271.7C629.2 277.8 651.7 286.2 674.2 292.5C696.6 298.8 719.1 304.6 741.6 309.5C764.1 314.4 786.5 318.4 809 321.8C831.5 325.3 853.9 327.7 876.4 330.3C898.9 333 921.4 337.3 943.8 337.9C966.3 338.6 988.8 333.7 1011.3 334.1C1033.7 334.6 1056.2 338.7 1078.7 340.8C1101.1 342.8 1123.6 344.5 1146.1 346.4C1168.6 348.3 1191 350.4 1213.5 352.1C1236 353.9 1258.4 355.4 1280.9 356.9C1303.4 358.3 1325.9 359.5 1348.3 360.6C1370.8 361.7 1393.3 362.8 1415.8 363.5C1438.2 364.1 1460.7 364.6 1483.2 364.4C1505.6 364.3 1528.1 363.3 1550.6 362.5C1573.1 361.7 1595.5 361.8 1618 359.7"/>
+      <path class="wx-temp" d="M0 349.3C22.5 347.2 44.9 343.9 67.4 339.8C89.9 335.7 112.4 330 134.8 324.7C157.3 319.3 179.8 313.6 202.3 307.6C224.7 301.6 247.2 294.7 269.7 288.7C292.1 282.7 314.6 276.7 337.1 271.7C359.6 266.6 382 262.2 404.5 258.4C427 254.6 449.4 251.1 471.9 248.9C494.4 246.7 516.9 244.8 539.3 245.1C561.8 245.5 584.3 246.4 606.8 250.8C629.2 255.2 651.7 265.3 674.2 271.7C696.6 278 719.1 283.8 741.6 288.7C764.1 293.6 786.5 297.5 809 301C831.5 304.5 853.9 306.8 876.4 309.5C898.9 312.2 921.4 314.7 943.8 317.1C966.3 319.5 988.8 321.5 1011.3 323.7C1033.7 325.9 1056.2 328.3 1078.7 330.3C1101.1 332.4 1123.6 334.1 1146.1 336C1168.6 337.9 1191 340 1213.5 341.7C1236 343.4 1258.4 345 1280.9 346.4C1303.4 347.9 1325.9 349.1 1348.3 350.2C1370.8 351.3 1393.3 352.4 1415.8 353.1C1438.2 353.7 1460.7 354.2 1483.2 354C1505.6 353.9 1528.1 352.9 1550.6 352.1C1573.1 351.3 1595.5 351.4 1618 349.3"/>
+      <text class="wx-mono wx-temp-label" x="539" y="220" text-anchor="middle" font-size="34" font-weight="500">23°C · 73°F</text>
+      <text class="wx-mono wx-temp-label" x="1450" y="334" text-anchor="middle" font-size="34" font-weight="500">12°C · 54°F</text>
+      <path class="wx-chance-fill" d="M0 902C22.5 902 44.9 902 67.4 902C89.9 902 112.4 903.6 134.8 902C157.3 900.4 179.8 895.6 202.3 892.4C224.7 889.2 247.2 886.3 269.7 882.8C292.1 879.3 314.6 875.8 337.1 871.3C359.6 866.8 382 863 404.5 855.9C427 848.9 449.4 839.3 471.9 829C494.4 818.8 516.9 806 539.3 794.5C561.8 783 584.3 768.9 606.8 759.9C629.2 751 651.7 742.6 674.2 740.7C696.6 738.8 719.1 743.3 741.6 748.4C764.1 753.5 786.5 761.2 809 771.4C831.5 781.7 853.9 797 876.4 809.8C898.9 822.6 921.4 837.4 943.8 848.2C966.3 859.1 988.8 868.1 1011.3 875.1C1033.7 882.2 1056.2 886 1078.7 890.5C1101.1 895 1123.6 900.1 1146.1 902C1168.6 903.9 1191 902 1213.5 902C1236 902 1258.4 902 1280.9 902C1303.4 902 1325.9 902 1348.3 902C1370.8 902 1393.3 902 1415.8 902C1438.2 902 1460.7 902 1483.2 902C1505.6 902 1528.1 902 1550.6 902C1573.1 902 1595.5 902 1618 902V902H0Z"/>
+      <path class="wx-chance-edge" d="M0 902C22.5 902 44.9 902 67.4 902C89.9 902 112.4 903.6 134.8 902C157.3 900.4 179.8 895.6 202.3 892.4C224.7 889.2 247.2 886.3 269.7 882.8C292.1 879.3 314.6 875.8 337.1 871.3C359.6 866.8 382 863 404.5 855.9C427 848.9 449.4 839.3 471.9 829C494.4 818.8 516.9 806 539.3 794.5C561.8 783 584.3 768.9 606.8 759.9C629.2 751 651.7 742.6 674.2 740.7C696.6 738.8 719.1 743.3 741.6 748.4C764.1 753.5 786.5 761.2 809 771.4C831.5 781.7 853.9 797 876.4 809.8C898.9 822.6 921.4 837.4 943.8 848.2C966.3 859.1 988.8 868.1 1011.3 875.1C1033.7 882.2 1056.2 886 1078.7 890.5C1101.1 895 1123.6 900.1 1146.1 902C1168.6 903.9 1191 902 1213.5 902C1236 902 1258.4 902 1280.9 902C1303.4 902 1325.9 902 1348.3 902C1370.8 902 1393.3 902 1415.8 902C1438.2 902 1460.7 902 1483.2 902C1505.6 902 1528.1 902 1550.6 902C1573.1 902 1595.5 902 1618 902"/>
+      <path class="wx-rain-fill" d="M0 676C22.5 676 44.9 676 67.4 676C89.9 676 112.4 676 134.8 676C157.3 676 179.8 676 202.3 676C224.7 676 247.2 676 269.7 676C292.1 676 314.6 676 337.1 676C359.6 676 382 676 404.5 676C427 676 449.4 674.3 471.9 676C494.4 677.7 516.9 675.1 539.3 686.4C561.8 697.6 584.3 720.9 606.8 743.3C629.2 765.7 651.7 810.6 674.2 820.9C696.6 831.3 719.1 815.8 741.6 805.4C764.1 795.1 786.5 774.4 809 758.8C831.5 743.3 853.9 724.3 876.4 712.2C898.9 700.2 921.4 692.4 943.8 686.4C966.3 680.3 988.8 677.7 1011.3 676C1033.7 674.3 1056.2 676 1078.7 676C1101.1 676 1123.6 676 1146.1 676C1168.6 676 1191 676 1213.5 676C1236 676 1258.4 676 1280.9 676C1303.4 676 1325.9 676 1348.3 676C1370.8 676 1393.3 676 1415.8 676C1438.2 676 1460.7 676 1483.2 676C1505.6 676 1528.1 676 1550.6 676C1573.1 676 1595.5 676 1618 676V676H0Z"/>
+      <path class="wx-streaks" clip-path="url(#weather-card-rain-clip)" d="M491.0 690l-5 15M495.0 724l-5 15M486.0 758l-5 15M490.0 792l-5 15M494.0 826l-5 15M521.0 690l-5 15M525.0 724l-5 15M516.0 758l-5 15M520.0 792l-5 15M524.0 826l-5 15M551.0 690l-5 15M555.0 724l-5 15M546.0 758l-5 15M550.0 792l-5 15M554.0 826l-5 15M581.0 690l-5 15M585.0 724l-5 15M576.0 758l-5 15M580.0 792l-5 15M584.0 826l-5 15M611.0 690l-5 15M615.0 724l-5 15M606.0 758l-5 15M610.0 792l-5 15M614.0 826l-5 15M641.0 690l-5 15M645.0 724l-5 15M636.0 758l-5 15M640.0 792l-5 15M644.0 826l-5 15M671.0 690l-5 15M675.0 724l-5 15M666.0 758l-5 15M670.0 792l-5 15M674.0 826l-5 15M701.0 690l-5 15M705.0 724l-5 15M696.0 758l-5 15M700.0 792l-5 15M704.0 826l-5 15M731.0 690l-5 15M735.0 724l-5 15M726.0 758l-5 15M730.0 792l-5 15M734.0 826l-5 15M761.0 690l-5 15M765.0 724l-5 15M756.0 758l-5 15M760.0 792l-5 15M764.0 826l-5 15M791.0 690l-5 15M795.0 724l-5 15M786.0 758l-5 15M790.0 792l-5 15M794.0 826l-5 15M821.0 690l-5 15M825.0 724l-5 15M816.0 758l-5 15M820.0 792l-5 15M824.0 826l-5 15M851.0 690l-5 15M855.0 724l-5 15M846.0 758l-5 15M850.0 792l-5 15M854.0 826l-5 15M881.0 690l-5 15M885.0 724l-5 15M876.0 758l-5 15M880.0 792l-5 15M884.0 826l-5 15M911.0 690l-5 15M915.0 724l-5 15M906.0 758l-5 15M910.0 792l-5 15M914.0 826l-5 15M941.0 690l-5 15M945.0 724l-5 15M936.0 758l-5 15M940.0 792l-5 15M944.0 826l-5 15M971.0 690l-5 15M975.0 724l-5 15M966.0 758l-5 15M970.0 792l-5 15M974.0 826l-5 15"/>
+      <path class="wx-rain-line" d="M0 676C22.5 676 44.9 676 67.4 676C89.9 676 112.4 676 134.8 676C157.3 676 179.8 676 202.3 676C224.7 676 247.2 676 269.7 676C292.1 676 314.6 676 337.1 676C359.6 676 382 676 404.5 676C427 676 449.4 674.3 471.9 676C494.4 677.7 516.9 675.1 539.3 686.4C561.8 697.6 584.3 720.9 606.8 743.3C629.2 765.7 651.7 810.6 674.2 820.9C696.6 831.3 719.1 815.8 741.6 805.4C764.1 795.1 786.5 774.4 809 758.8C831.5 743.3 853.9 724.3 876.4 712.2C898.9 700.2 921.4 692.4 943.8 686.4C966.3 680.3 988.8 677.7 1011.3 676C1033.7 674.3 1056.2 676 1078.7 676C1101.1 676 1123.6 676 1146.1 676C1168.6 676 1191 676 1213.5 676C1236 676 1258.4 676 1280.9 676C1303.4 676 1325.9 676 1348.3 676C1370.8 676 1393.3 676 1415.8 676C1438.2 676 1460.7 676 1483.2 676C1505.6 676 1528.1 676 1550.6 676C1573.1 676 1595.5 676 1618 676"/>
+      <text class="wx-mono wx-rain-label" x="985" y="742" text-anchor="start" font-size="32" font-weight="500">84%</text>
+      <text class="wx-mono wx-rain-label" x="705" y="882" text-anchor="middle" font-size="32" font-weight="500">2.8 mm/h</text>
+    </g>
+  </defs>
+  <path class="wx-rule" d="M0 102H1618M0 180H1618M0 676H1618M0 902H1618"/>
+  <g clip-path="url(#weather-card-frame)">
+    <g class="wx-day">
+      <use href="#weather-card-day"/>
+      <use href="#weather-card-day" x="1618"/>
+    </g>
+  </g>
+  <!-- Fixed oxide Now hairline and cap, gapped around the wordmark. -->
+  <path class="wx-now" d="M202 102V405M202 664V918"/>
+  <rect class="wx-now-cap" x="195" y="95" width="14" height="14" rx="2"/>
+  <text class="wx-wordmark" x="809" y="596" text-anchor="middle">weather</text>
+</svg>

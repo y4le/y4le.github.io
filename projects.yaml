@@ -23,6 +23,31 @@ projects:
       - Numerical Computing
     svg: images/projects/bigO.svg
   - schema: 2
+    title: Bouncerto
+    description: Draw walls, drop balls, and hear each bounce play a note.
+    bullets:
+      - Impact speed sets each note's pitch; the ball's synth patch sets its color.
+      - Shares a scene as a link, or as a PNG that carries the scene inside it.
+    date:
+      start: "2026-10"
+      end: "present"
+    link: https://yalethom.as/bouncerto/
+    type: app
+    tags:
+      - music
+      - physics
+      - sound design
+      - generative music
+    skills:
+      - TypeScript
+      - JavaScript
+      - Web Audio API
+      - Canvas
+      - Physics Simulation
+      - Sound Synthesis
+      - Browser Testing
+    svg: images/projects/bouncerto.svg
+  - schema: 2
     title: countrain
     description: Train yourself to play blackjack, then to count cards.
     bullets:
@@ -87,12 +112,13 @@ projects:
     svg: images/projects/eldrow.svg
   - schema: 2
     title: Elements
-    description: The periodic table.
+    description: An interactive atlas for rearranging, comparing, and checking elements and nuclides.
     bullets:
       - Project the elements into three modern tables, a Benfey-inspired spiral, and Mendeleev's 1871 chart without losing your place.
       - View various properties in place on the table with one honest scale; computed values are hatched, unknown ones hollow, a temperature or year scrubs in place, and a reservoir is chosen in the same word.
       - Open an element in place and read every number against the other 117, its source one click away.
       - Type export to save the exact view as a citation-bearing SVG poster with its restoring permalink inside.
+      - Explore evaluated nuclide paths and reproducible sampled or expected decay experiments.
     date:
       start: "2026-09"
       end: "present"
@@ -175,6 +201,34 @@ projects:
       - Canvas
       - Web Audio API
     svg: images/projects/half.svg
+  - schema: 2
+    title: Lilt
+    description: Play piano, learn pieces, and train your ear in the browser.
+    bullets:
+      - Plays a sampled piano from computer keys, touch, or MIDI, with live chord names and a playable chord wheel.
+      - Teaches MIDI pieces with falling notes and a waiting mode, and trains the ear; works offline with no account.
+    date:
+      start: "2026-10"
+      end: "present"
+    link: https://yalethom.as/lilt/
+    type: app
+    tags:
+      - piano
+      - music
+      - ear training
+      - practice
+    skills:
+      - TypeScript
+      - JavaScript
+      - Web
+      - Web Audio API
+      - Web MIDI API
+      - MIDI
+      - Canvas
+      - Service Workers
+      - Browser Testing
+      - Playwright
+    svg: images/projects/lilt.svg
   - schema: 2
     title: magnitude
     description: An interactive atlas of orders of magnitude sourced from Wikipedia
@@ -414,7 +468,30 @@ projects:
       - Security Engineering
     svg: images/projects/veil.svg
   - schema: 2
-    title: Atlas of Worlds
+    title: weather
+    description: A minimal weather display that puts forecast and history on one timeline.
+    bullets:
+      - Replaces cards and panels with quiet curves read against a single Now line.
+      - Zooms and pans from the hourly forecast back through five years of history.
+    date:
+      start: "2026-10"
+      end: "present"
+    link: https://yalethom.as/weather/
+    type: app
+    tags:
+      - weather
+      - forecasts
+    skills:
+      - Web
+      - JavaScript
+      - Data Visualization
+      - SVG
+      - IndexedDB
+      - API Integration
+      - Browser Testing
+    svg: images/projects/weather.svg
+  - schema: 2
+    title: Worlds
     description: Visualizations of the planets (and some moons)
     bullets:
       - View all the planets in an orrery, visualize spin, and play with their gravity.

@@ -1,0 +1,192 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1618 1000" role="img"
+     aria-labelledby="bouncerto-title bouncerto-description">
+  <title id="bouncerto-title">Bouncerto</title>
+  <desc id="bouncerto-description">A ball bounces off four slanted walls in a major arpeggio, wraps from the bottom edge to the top, and returns to the source.</desc>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --ink: light-dark(#1a1814, #e8e3d5);
+      --accent: light-dark(#c1432e, #d9644d);
+      --cycle: 4.2s;
+    }
+    :root[data-color-scheme="light"] { color-scheme: only light; }
+    :root[data-color-scheme="dark"] { color-scheme: only dark; }
+
+    .wordmark {
+      fill: var(--ink);
+      font-family: Geist, Inter, 'Helvetica Neue', Arial, sans-serif;
+      font-size: 236px;
+      font-weight: 720;
+      letter-spacing: -0.06em;
+    }
+    .route, .wall, .glint {
+      fill: none;
+      stroke: var(--ink);
+      stroke-linecap: round;
+    }
+    .route {
+      stroke-width: 6;
+      stroke-dasharray: 10 14;
+      opacity: .45;
+    }
+    .wall, .glint { stroke-width: 10; }
+    .wall { opacity: .58; }
+    .ball { fill: var(--accent); }
+    .source, .strike-ring, .source-pulse {
+      fill: none;
+      stroke: var(--accent);
+    }
+    .source { stroke-width: 5; }
+    .strike-ring, .source-pulse {
+      stroke-width: 5;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    .strike, .source-pulse { opacity: 0; }
+    .ball-x { animation: ball-x var(--cycle) linear infinite; }
+    .ball-y { animation: ball-y var(--cycle) linear infinite; }
+    .strike-one { animation: strike-one var(--cycle) linear infinite; }
+    .strike-two { animation: strike-two var(--cycle) linear infinite; }
+    .strike-three { animation: strike-three var(--cycle) linear infinite; }
+    .strike-four { animation: strike-four var(--cycle) linear infinite; }
+    .strike-one .strike-ring { animation: ring-one var(--cycle) linear infinite; }
+    .strike-two .strike-ring { animation: ring-two var(--cycle) linear infinite; }
+    .strike-three .strike-ring { animation: ring-three var(--cycle) linear infinite; }
+    .strike-four .strike-ring { animation: ring-four var(--cycle) linear infinite; }
+    .source-pulse { animation: catch-pulse var(--cycle) linear infinite; }
+
+    /* Gravity is 900 units/s². Offsets are flight times divided by 4.2s.
+       Horizontal velocity is constant between strikes and zero after Wall 4. */
+    @keyframes ball-x {
+      0%, 71.83633%, 100% { transform: translateX(0); }
+      25.06917% { transform: translateX(-445px); }
+      44.56657% { transform: translateX(-989px); }
+      56.56532% { transform: translateX(-556px); }
+    }
+    /* With a = initial vertical velocity × leg duration / vertical distance,
+       normalized vertical progress is a·t + (1 − a)·t² on each leg. */
+    @keyframes ball-y {
+      0% {
+        transform: translateY(0);
+        animation-timing-function: cubic-bezier(.333333, .666667, .666667, 1);
+      }
+      10.70040% {
+        transform: translateY(-90.8889px);
+        animation-timing-function: cubic-bezier(.333333, 0, .666667, .333333);
+      }
+      25.06917% {
+        transform: translateY(73px);
+        animation-timing-function: cubic-bezier(.333333, -.317465, .666667, .015868);
+      }
+      44.56657% {
+        transform: translateY(227.5599px);
+        animation-timing-function: cubic-bezier(.333333, .113148, .666667, .446481);
+      }
+      56.56532% {
+        transform: translateY(400.5707px);
+        animation-timing-function: cubic-bezier(.333333, .689992, .666667, 1.023325);
+      }
+      71.83633% {
+        transform: translateY(227.5599px);
+        animation-timing-function: cubic-bezier(.333333, .260757, .666667, .594091);
+      }
+      /* Both wrap positions are one radius beyond the clipped frame. */
+      84.60530% {
+        transform: translateY(822px);
+        animation-timing-function: steps(1, end);
+      }
+      84.61530% {
+        transform: translateY(-222px);
+        animation-timing-function: cubic-bezier(.333333, .316821, .666667, .650154);
+      }
+      88.32738%, 100% { transform: translateY(0); }
+    }
+
+    @keyframes strike-one {
+      0% { opacity: 0; animation-timing-function: steps(1, end); }
+      25.06917% { opacity: .78; animation-timing-function: ease-out; }
+      34.11679%, 100% { opacity: 0; }
+    }
+    @keyframes strike-two {
+      0% { opacity: 0; animation-timing-function: steps(1, end); }
+      44.56657% { opacity: .78; animation-timing-function: ease-out; }
+      53.61419%, 100% { opacity: 0; }
+    }
+    @keyframes strike-three {
+      0% { opacity: 0; animation-timing-function: steps(1, end); }
+      56.56532% { opacity: .78; animation-timing-function: ease-out; }
+      65.61294%, 100% { opacity: 0; }
+    }
+    @keyframes strike-four {
+      0% { opacity: 0; animation-timing-function: steps(1, end); }
+      71.83633% { opacity: .78; animation-timing-function: ease-out; }
+      80.88395%, 100% { opacity: 0; }
+    }
+    /* Peak ring radii are .075 times the incoming speeds (root, third, fifth, third). */
+    @keyframes ring-one {
+      0%, 25.06917%, 100% { transform: scale(1); }
+      34.11679% { transform: scale(2.3461); }
+    }
+    @keyframes ring-two {
+      0%, 44.56657%, 100% { transform: scale(1); }
+      53.61419% { transform: scale(2.9560); }
+    }
+    @keyframes ring-three {
+      0%, 56.56532%, 100% { transform: scale(1); }
+      65.61294% { transform: scale(3.5153); }
+    }
+    @keyframes ring-four {
+      0%, 71.83633%, 100% { transform: scale(1); }
+      80.88395% { transform: scale(2.9560); }
+    }
+    @keyframes catch-pulse {
+      0% { opacity: 0; transform: scale(1); animation-timing-function: steps(1, end); }
+      88.32738% { opacity: .30; transform: scale(1); animation-timing-function: ease-out; }
+      97.375% { opacity: 0; transform: scale(1.34); }
+      100% { opacity: 0; transform: scale(1); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .ball-x, .ball-y, .strike, .strike .strike-ring, .source-pulse { animation: none; }
+    }
+  </style>
+  <defs>
+    <clipPath id="card-frame"><rect width="1618" height="1000"/></clipPath>
+  </defs>
+
+  <g clip-path="url(#card-frame)">
+    <path class="route" d="M1430 200 Q1207.5 -12.9371 985 273 Q713 199.3990 441 427.5599
+                            Q657.5 456.9236 874 600.5707 Q1152 421.5067 1430 427.5599
+                            V1000 M1430 0 V200"/>
+    <!-- At each strike, the visible edge is 22 units from the ball center.
+         The stroke centerline sits another 5 units into the wall. -->
+    <path class="wall" d="M884.4942 335.0692 L1102.6272 262.1447"/>
+    <path class="wall" d="M383.1076 324.5916 L447.0191 545.5335"/>
+    <path class="wall" d="M758.8193 626.7893 L988.8140 628.3508"/>
+    <path class="wall" d="M1529.7259 490.8746 L1368.8713 326.4794"/>
+    <g class="strike strike-one">
+      <path class="glint" d="M965.1086 308.1188 L1022.0128 289.0951"/>
+      <circle class="strike-ring" cx="985" cy="273" r="22"/>
+    </g>
+    <g class="strike strike-two">
+      <path class="glint" d="M406.7271 406.2440 L423.3996 463.8811"/>
+      <circle class="strike-ring" cx="441" cy="427.5599" r="22"/>
+    </g>
+    <g class="strike strike-three">
+      <path class="glint" d="M843.8173 627.3664 L903.8160 627.7737"/>
+      <circle class="strike-ring" cx="874" cy="600.5707" r="22"/>
+    </g>
+    <g class="strike strike-four">
+      <path class="glint" d="M1470.2796 430.1199 L1428.3176 387.2341"/>
+      <circle class="strike-ring" cx="1430" cy="427.5599" r="22"/>
+    </g>
+    <circle class="source" cx="1430" cy="200" r="47"/>
+    <circle class="source-pulse" cx="1430" cy="200" r="47"/>
+    <g class="ball-x">
+      <g class="ball-y">
+        <circle class="ball" cx="1430" cy="200" r="22"/>
+      </g>
+    </g>
+  </g>
+  <text class="wordmark" x="109" y="880">Bouncerto</text>
+</svg>

@@ -1,0 +1,253 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  xmlns:xlink="http://www.w3.org/1999/xlink"
+  id="lilt-card"
+  viewBox="0 0 1618 1000"
+  role="img"
+  aria-labelledby="lilt-card-title lilt-card-description"
+>
+  <title id="lilt-card-title">Lilt</title>
+  <desc id="lilt-card-description">
+    The Lilt wordmark beside a flat two-octave piano keyboard. Blue practice
+    targets fall toward an oxide line along the keys; as each one reaches the
+    line its key goes down and a performed trail rises from it, the target's
+    mirror image. The six-note phrase is an original rise and fall in 6/8.
+  </desc>
+
+  <!-- Generated geometry: one 1200-unit phrase passes the line per 8-second
+       cycle. Targets and trails share one strip; the trail is that strip
+       mirrored across the line at y=810, so the part of a target that has
+       crossed the line is exactly the trail above it. The first frame, last
+       frame and reduced-motion still all sit 720 units into the phrase. -->
+
+  <style>
+    #lilt-card {
+      color-scheme: light dark;
+      --card-ink: light-dark(#1a1814, #e8e3d5);
+      --target: light-dark(#386b81, #79a8bc);
+      --key: light-dark(#fffdf7, #d9d3c4);
+      --key-edge: light-dark(#5b544a, #d9d3c4);
+      --key-down: light-dark(#b9d0d9, #8fb3c3);
+      --ebony: light-dark(#1a1814, #1b1916);
+      --oxide: #c1432e;
+    }
+
+    #lilt-card[data-color-scheme='light'] {
+      color-scheme: only light;
+    }
+
+    #lilt-card[data-color-scheme='dark'] {
+      color-scheme: only dark;
+    }
+
+    #lilt-card .wordmark {
+      fill: var(--card-ink);
+      font-family: Geist, Inter, 'Helvetica Neue', Arial, sans-serif;
+      font-size: 236px;
+      font-weight: 720;
+      letter-spacing: -0.06em;
+    }
+
+    #lilt-card .targets {
+      fill: var(--target);
+    }
+
+    #lilt-card .trails {
+      fill: var(--card-ink);
+    }
+
+    #lilt-card .stream {
+      transform: translate(0, 720px);
+      animation: lilt-stream 8s linear infinite;
+    }
+
+    #lilt-card .key {
+      fill: var(--key);
+      stroke: var(--key-edge);
+      stroke-width: 2px;
+    }
+
+    #lilt-card .press {
+      fill: var(--key-down);
+      opacity: 0;
+    }
+
+    #lilt-card .press.down {
+      opacity: 1;
+    }
+
+    #lilt-card .ebony {
+      fill: var(--ebony);
+    }
+
+    #lilt-card .line {
+      fill: var(--oxide);
+    }
+
+    #lilt-card .k5 { animation: lilt-key-5 8s linear infinite; }
+    #lilt-card .k7 { animation: lilt-key-7 8s linear infinite; }
+    #lilt-card .k9 { animation: lilt-key-9 8s linear infinite; }
+    #lilt-card .k10 { animation: lilt-key-10 8s linear infinite; }
+    #lilt-card .k12 { animation: lilt-key-12 8s linear infinite; }
+    #lilt-card .k8 { animation: lilt-key-8 8s linear infinite; }
+
+    @keyframes lilt-stream {
+      from { transform: translate(0, 720px); }
+      to { transform: translate(0, 1920px); }
+    }
+
+    @keyframes lilt-key-5 {
+      0% { opacity: 0; }
+      39.99% { opacity: 0; }
+      40% { opacity: 1; }
+      55.667% { opacity: 1; }
+      55.677% { opacity: 0; }
+      100% { opacity: 0; }
+    }
+
+    @keyframes lilt-key-7 {
+      0% { opacity: 0; }
+      56.657% { opacity: 0; }
+      56.667% { opacity: 1; }
+      64% { opacity: 1; }
+      64.01% { opacity: 0; }
+      100% { opacity: 0; }
+    }
+
+    @keyframes lilt-key-9 {
+      0% { opacity: 0; }
+      64.99% { opacity: 0; }
+      65% { opacity: 1; }
+      80.667% { opacity: 1; }
+      80.677% { opacity: 0; }
+      100% { opacity: 0; }
+    }
+
+    @keyframes lilt-key-10 {
+      0% { opacity: 0; }
+      81.657% { opacity: 0; }
+      81.667% { opacity: 1; }
+      89% { opacity: 1; }
+      89.01% { opacity: 0; }
+      100% { opacity: 0; }
+    }
+
+    @keyframes lilt-key-12 {
+      0% { opacity: 1; }
+      14% { opacity: 1; }
+      14.01% { opacity: 0; }
+      89.99% { opacity: 0; }
+      90% { opacity: 1; }
+      100% { opacity: 1; }
+    }
+
+    @keyframes lilt-key-8 {
+      0% { opacity: 0; }
+      14.99% { opacity: 0; }
+      15% { opacity: 1; }
+      39% { opacity: 1; }
+      39.01% { opacity: 0; }
+      100% { opacity: 0; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #lilt-card .stream,
+      #lilt-card .key {
+        animation: none;
+      }
+    }
+  </style>
+
+  <defs>
+    <linearGradient id="lilt-target-fade" gradientUnits="userSpaceOnUse" x1="0" y1="210" x2="0" y2="390">
+      <stop offset="0" stop-color="#000"/>
+      <stop offset="1" stop-color="#fff"/>
+    </linearGradient>
+    <linearGradient id="lilt-trail-fade" gradientUnits="userSpaceOnUse" x1="0" y1="810" x2="0" y2="410">
+      <stop offset="0" stop-color="#fff"/>
+      <stop offset="0.3" stop-color="#d9d9d9"/>
+      <stop offset="1" stop-color="#000"/>
+    </linearGradient>
+    <mask id="lilt-target-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="1618" height="1000">
+      <rect x="0" y="210" width="1618" height="596" fill="url(#lilt-target-fade)"/>
+    </mask>
+    <mask id="lilt-trail-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="1618" height="1000">
+      <rect x="0" y="210" width="1618" height="596" fill="url(#lilt-trail-fade)"/>
+    </mask>
+  </defs>
+
+  <text class="wordmark" x="109" y="600">Lilt</text>
+
+  <g class="targets" mask="url(#lilt-target-mask)">
+    <g class="stream">
+      <g id="lilt-phrase">
+        <rect x="631" y="1822" width="56" height="188" rx="4"/>
+        <rect x="831" y="1722" width="56" height="88" rx="4"/>
+        <rect x="1031" y="1522" width="56" height="188" rx="4"/>
+        <rect x="1131" y="1422" width="56" height="88" rx="4"/>
+        <rect x="1331" y="1122" width="56" height="288" rx="4"/>
+        <rect x="931" y="822" width="56" height="288" rx="4"/>
+        <rect x="631" y="622" width="56" height="188" rx="4"/>
+        <rect x="831" y="522" width="56" height="88" rx="4"/>
+        <rect x="1031" y="322" width="56" height="188" rx="4"/>
+        <rect x="1131" y="222" width="56" height="88" rx="4"/>
+        <rect x="1331" y="-78" width="56" height="288" rx="4"/>
+        <rect x="931" y="-378" width="56" height="288" rx="4"/>
+        <rect x="631" y="-578" width="56" height="188" rx="4"/>
+        <rect x="831" y="-678" width="56" height="88" rx="4"/>
+        <rect x="1031" y="-878" width="56" height="188" rx="4"/>
+        <rect x="1131" y="-978" width="56" height="88" rx="4"/>
+        <rect x="1331" y="-1278" width="56" height="288" rx="4"/>
+        <rect x="931" y="-1578" width="56" height="288" rx="4"/>
+        <rect x="631" y="-1778" width="56" height="188" rx="4"/>
+        <rect x="831" y="-1878" width="56" height="88" rx="4"/>
+        <rect x="1031" y="-2078" width="56" height="188" rx="4"/>
+        <rect x="1131" y="-2178" width="56" height="88" rx="4"/>
+        <rect x="1331" y="-2478" width="56" height="288" rx="4"/>
+        <rect x="931" y="-2778" width="56" height="288" rx="4"/>
+      </g>
+    </g>
+  </g>
+
+  <g class="trails" mask="url(#lilt-trail-mask)">
+    <g transform="matrix(1 0 0 -1 0 1620)">
+      <g class="stream">
+        <use href="#lilt-phrase" xlink:href="#lilt-phrase"/>
+      </g>
+    </g>
+  </g>
+
+  <g class="keys">
+    <rect class="key" x="111" y="816" width="96" height="168" rx="3"/>
+    <rect class="key" x="211" y="816" width="96" height="168" rx="3"/>
+    <rect class="key" x="311" y="816" width="96" height="168" rx="3"/>
+    <rect class="key" x="411" y="816" width="96" height="168" rx="3"/>
+    <rect class="key" x="511" y="816" width="96" height="168" rx="3"/>
+    <rect class="key" x="611" y="816" width="96" height="168" rx="3"/>
+    <rect class="key press k5" x="611" y="816" width="96" height="168" rx="3"/>
+    <rect class="key" x="711" y="816" width="96" height="168" rx="3"/>
+    <rect class="key" x="811" y="816" width="96" height="168" rx="3"/>
+    <rect class="key press k7" x="811" y="816" width="96" height="168" rx="3"/>
+    <rect class="key" x="911" y="816" width="96" height="168" rx="3"/>
+    <rect class="key press k8" x="911" y="816" width="96" height="168" rx="3"/>
+    <rect class="key" x="1011" y="816" width="96" height="168" rx="3"/>
+    <rect class="key press k9" x="1011" y="816" width="96" height="168" rx="3"/>
+    <rect class="key" x="1111" y="816" width="96" height="168" rx="3"/>
+    <rect class="key press k10" x="1111" y="816" width="96" height="168" rx="3"/>
+    <rect class="key" x="1211" y="816" width="96" height="168" rx="3"/>
+    <rect class="key" x="1311" y="816" width="96" height="168" rx="3"/>
+    <rect class="key press down k12" x="1311" y="816" width="96" height="168" rx="3"/>
+    <rect class="key" x="1411" y="816" width="96" height="168" rx="3"/>
+    <rect class="ebony" x="179" y="816" width="60" height="104" rx="3"/>
+    <rect class="ebony" x="279" y="816" width="60" height="104" rx="3"/>
+    <rect class="ebony" x="479" y="816" width="60" height="104" rx="3"/>
+    <rect class="ebony" x="579" y="816" width="60" height="104" rx="3"/>
+    <rect class="ebony" x="679" y="816" width="60" height="104" rx="3"/>
+    <rect class="ebony" x="879" y="816" width="60" height="104" rx="3"/>
+    <rect class="ebony" x="979" y="816" width="60" height="104" rx="3"/>
+    <rect class="ebony" x="1179" y="816" width="60" height="104" rx="3"/>
+    <rect class="ebony" x="1279" y="816" width="60" height="104" rx="3"/>
+    <rect class="ebony" x="1379" y="816" width="60" height="104" rx="3"/>
+  </g>
+  <rect class="line" x="109" y="806" width="1400" height="8"/>
+</svg>
