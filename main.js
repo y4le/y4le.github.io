@@ -1,4 +1,5 @@
 const SVG_NAMESPACE = "http://www.w3.org/2000/svg";
+const canHover = window.matchMedia("(any-hover: hover)");
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 const preferredDarkScheme = window.matchMedia("(prefers-color-scheme: dark)");
 const wordmark = document.querySelector(".wordmark");
@@ -6,7 +7,7 @@ const wordmarkDot = document.querySelector(".wordmark-dot");
 const helpToggle = document.querySelector(".help-toggle");
 const helpToggleMark = document.querySelector(".help-toggle-mark");
 const helpStatus = document.getElementById("help-status");
-let isWordmarkDotHovered = wordmarkDot?.matches(":hover") ?? false;
+let isWordmarkDotHovered = canHover.matches && (wordmarkDot?.matches(":hover") ?? false);
 let isWordmarkPressed = false;
 let isHelpVisible = false;
 
@@ -60,6 +61,23 @@ function getCssAnimations(root) {
   return [...(root.ownerDocument.getAnimations?.() ?? [])];
 }
 
+function playCssAnimation(animation) {
+  animation.play();
+
+  // WebKit can resume CSS animations in embedded SVGs at their original start
+  // time. Anchor pending playback to the time from pause or reset.
+  const currentTime = animation.currentTime;
+  const timelineTime = animation.timeline?.currentTime;
+  if (
+    animation.pending
+    && typeof currentTime === "number"
+    && typeof timelineTime === "number"
+    && animation.playbackRate !== 0
+  ) {
+    animation.startTime = timelineTime - currentTime / animation.playbackRate;
+  }
+}
+
 function resetCssAnimation(animation) {
   animation.pause();
   animation.currentTime = 0;
@@ -68,7 +86,7 @@ function resetCssAnimation(animation) {
 function setCssAnimations(root, shouldPlay) {
   for (const animation of getCssAnimations(root)) {
     if (shouldPlay) {
-      animation.play();
+      playCssAnimation(animation);
       continue;
     }
 
@@ -207,7 +225,7 @@ function playCssAnimationCycles(root, onFinish, shouldRepeat) {
     const handleFinish = () => {
       if (shouldRepeat()) {
         resetCssAnimation(plan.animation);
-        plan.animation.play();
+        playCssAnimation(plan.animation);
         return;
       }
 
@@ -223,7 +241,7 @@ function playCssAnimationCycles(root, onFinish, shouldRepeat) {
     pending.set(plan.animation, { ...plan, handleFinish });
     plan.animation.addEventListener("finish", handleFinish);
     plan.effect.updateTiming({ iterations: plan.endingIteration });
-    plan.animation.play();
+    playCssAnimation(plan.animation);
   }
 
   const cancel = () => {
@@ -239,7 +257,7 @@ function playCssAnimationCycles(root, onFinish, shouldRepeat) {
 }
 
 function setSmilAnimations(root, shouldPlay) {
-  // Nested SVGs have independent SMIL clocks (for example, magnitude's zoom).
+  // Nested SVGs can have independent SMIL clocks, including Magnitude's zoom.
   for (const svg of [root, ...root.querySelectorAll("svg")]) {
     if (shouldPlay) {
       svg.unpauseAnimations?.();
@@ -295,8 +313,7 @@ function playSvgAnimationCycle(root, onFinish, shouldRepeat) {
 
 function setupSvgCard(media) {
   const card = media.closest(".project-card");
-  let isHovered = card.matches(":hover");
-  let isFocused = card.matches(":focus");
+  let isHovered = canHover.matches && card.matches(":hover");
   let animationState = "stopped";
   let cancelCycleFinish = null;
   let cancelTriggeredCycle = null;
@@ -315,7 +332,7 @@ function setupSvgCard(media) {
     syncSvgColorScheme(root);
 
     const shouldPlay =
-      (isHovered || isFocused || isWordmarkDotHovered) && !reducedMotion.matches;
+      (isHovered || card.matches(":focus-visible") || isWordmarkDotHovered) && !reducedMotion.matches;
 
     if (animationState === "triggering") {
       if (reducedMotion.matches) {
@@ -409,22 +426,18 @@ function setupSvgCard(media) {
       triggerAnimationCycle();
     }
   });
-  card.addEventListener("pointerenter", () => {
+  card.addEventListener("pointerenter", (event) => {
+    if (event.pointerType === "touch") return;
     isHovered = true;
     syncAnimation();
   });
-  card.addEventListener("pointerleave", () => {
+  card.addEventListener("pointerleave", (event) => {
+    if (event.pointerType === "touch") return;
     isHovered = false;
     syncAnimation();
   });
-  card.addEventListener("focus", () => {
-    isFocused = true;
-    syncAnimation();
-  });
-  card.addEventListener("blur", () => {
-    isFocused = false;
-    syncAnimation();
-  });
+  card.addEventListener("focus", syncAnimation);
+  card.addEventListener("blur", syncAnimation);
   reducedMotion.addEventListener("change", syncAnimation);
   syncAnimation();
 
@@ -489,11 +502,13 @@ wordmark?.addEventListener("click", (event) => {
   }
 });
 
-wordmarkDot?.addEventListener("pointerenter", () => {
+wordmarkDot?.addEventListener("pointerenter", (event) => {
+  if (event.pointerType === "touch") return;
   isWordmarkDotHovered = true;
   syncSvgCards();
 });
-wordmarkDot?.addEventListener("pointerleave", () => {
+wordmarkDot?.addEventListener("pointerleave", (event) => {
+  if (event.pointerType === "touch") return;
   isWordmarkDotHovered = false;
   syncSvgCards();
 });
