@@ -319,45 +319,40 @@ function setupSvgCard(media) {
   let cancelTriggeredCycle = null;
   let shouldTriggerOnLoad = false;
 
+  const stopAnimation = (root) => {
+    shouldTriggerOnLoad = false;
+    cancelCycleFinish?.();
+    cancelCycleFinish = null;
+    cancelTriggeredCycle?.();
+    cancelTriggeredCycle = null;
+    if (root) resetSvgAnimation(root);
+    animationState = "stopped";
+  };
+
+  const clearInteraction = () => {
+    isHovered = false;
+    stopAnimation(getSvgRoot(media));
+  };
+
   const syncAnimation = () => {
-    if (reducedMotion.matches) {
-      shouldTriggerOnLoad = false;
-    }
-
     const root = getSvgRoot(media);
-    if (!root) {
+    if (root) syncSvgColorScheme(root);
+
+    if (reducedMotion.matches || document.hidden) {
+      stopAnimation(root);
       return;
     }
 
-    syncSvgColorScheme(root);
+    if (!root || animationState === "triggering") return;
 
-    const shouldPlay =
-      (isHovered || card.matches(":focus-visible") || isWordmarkDotHovered) && !reducedMotion.matches;
-
-    if (animationState === "triggering") {
-      if (reducedMotion.matches) {
-        cancelTriggeredCycle?.();
-        cancelTriggeredCycle = null;
-        resetSvgAnimation(root);
-        animationState = "stopped";
-      }
-
-      return;
-    }
+    const isKeyboardFocused = document.hasFocus() && card.matches(":focus-visible");
+    const shouldPlay = isHovered || isKeyboardFocused || isWordmarkDotHovered;
 
     if (shouldPlay) {
       cancelCycleFinish?.();
       cancelCycleFinish = null;
       playSvgAnimation(root);
       animationState = "playing";
-      return;
-    }
-
-    if (reducedMotion.matches) {
-      cancelCycleFinish?.();
-      cancelCycleFinish = null;
-      resetSvgAnimation(root);
-      animationState = "stopped";
       return;
     }
 
@@ -383,7 +378,7 @@ function setupSvgCard(media) {
   };
 
   const triggerAnimationCycle = () => {
-    if (reducedMotion.matches) {
+    if (reducedMotion.matches || document.hidden) {
       shouldTriggerOnLoad = false;
       return;
     }
@@ -441,11 +436,16 @@ function setupSvgCard(media) {
   reducedMotion.addEventListener("change", syncAnimation);
   syncAnimation();
 
-  return { syncAnimation, triggerAnimationCycle };
+  return { clearInteraction, syncAnimation, triggerAnimationCycle };
 }
 
 const svgCards = [...document.querySelectorAll(".project-svg")].map(setupSvgCard);
 const syncSvgCards = () => svgCards.forEach(({ syncAnimation }) => syncAnimation());
+const clearSvgCardInteractions = () => {
+  isWordmarkPressed = false;
+  isWordmarkDotHovered = false;
+  svgCards.forEach(({ clearInteraction }) => clearInteraction());
+};
 const triggerSvgCards = () => {
   for (const { triggerAnimationCycle } of svgCards) {
     triggerAnimationCycle();
@@ -512,6 +512,22 @@ wordmarkDot?.addEventListener("pointerleave", (event) => {
   isWordmarkDotHovered = false;
   syncSvgCards();
 });
+
+// WebKit resumes SMIL clocks when the page becomes visible, including clocks
+// we paused at rest. Reapply playback state after the page is restored.
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) {
+    clearSvgCardInteractions();
+  } else {
+    syncSvgCards();
+  }
+});
+window.addEventListener("pagehide", clearSvgCardInteractions);
+window.addEventListener("pageshow", (event) => {
+  if (event.persisted) syncSvgCards();
+});
+window.addEventListener("blur", clearSvgCardInteractions);
+window.addEventListener("focus", syncSvgCards);
 
 new MutationObserver(syncSvgCards).observe(document.documentElement, {
   attributes: true,
