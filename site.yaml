@@ -14,14 +14,15 @@ order:
   - weather
   - textTrends
   - metrainome
+  - lilt
+  - bouncerto
   - eldrow
   - magnitude
   - worlds
   - elements
-  - lilt
-  - bouncerto
-  - spectral
+  - caustic
   - feedback
+  - spectral
   - time
   - countrain
   - half

@@ -48,6 +48,31 @@ projects:
       - Browser Testing
     svg: images/projects/bouncerto.svg
   - schema: 2
+    title: Caustic
+    description: Aim light through lenses, prisms, and mirrors on a live 2D bench.
+    bullets:
+      - Splits white light with real dispersion, Fresnel glass, dichroic mirrors, and wavefront pulses.
+      - Slide a screen to measure focus and spectra, zoom into caustics, or unfold mirror-room proofs.
+    date:
+      start: "2026-12"
+      end: "present"
+    link: https://yalethom.as/caustic/
+    type: app
+    tags:
+      - optics
+      - physics
+      - light
+      - geometry
+    skills:
+      - TypeScript
+      - JavaScript
+      - Canvas
+      - Web Workers
+      - Ray Tracing
+      - Computational Geometry
+      - Browser Testing
+    svg: images/projects/caustic.svg
+  - schema: 2
     title: countrain
     description: Train yourself to play blackjack, then to count cards.
     bullets:
