@@ -227,6 +227,34 @@ projects:
       - Web Audio API
     svg: images/projects/half.svg
   - schema: 2
+    title: Iris
+    description: A kaleidoscope where the time flows outwards.
+    bullets:
+      - Pull a petal and watch the past bend toward the center.
+      - Hold Space to peel the glass apart and see the world sliding underneath.
+    date:
+      start: "2026-12"
+      end: "present"
+    link: https://yalethom.as/iris/
+    type: app
+    tags:
+      - kaleidoscope
+      - symmetry
+      - generative art
+      - time
+      - camera
+    skills:
+      - WebGL2
+      - GLSL
+      - TypeScript
+      - JavaScript
+      - Computational Geometry
+      - Color Science
+      - Media Capture and Streams API
+      - Web Workers
+      - Browser Testing
+    svg: images/projects/iris.svg
+  - schema: 2
     title: Lilt
     description: Play piano, learn pieces, and train your ear in the browser.
     bullets:
