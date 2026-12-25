@@ -23,6 +23,32 @@ projects:
       - Numerical Computing
     svg: images/projects/bigO.svg
   - schema: 2
+    title: Blot
+    description: Slide one inkblot into the next.
+    bullets:
+      - Every frame between two blots is a blot of its own.
+      - Pin a gap or a lobe and the rest moves around it.
+    date:
+      start: "2026-12"
+      end: "present"
+    link: https://yalethom.as/blot/
+    type: app
+    tags:
+      - rorschach
+      - ink
+      - generative art
+      - printmaking
+      - pareidolia
+    skills:
+      - WebGL2
+      - GLSL
+      - TypeScript
+      - JavaScript
+      - Computational Geometry
+      - Web Workers
+      - Browser Testing
+    svg: images/projects/blot.svg
+  - schema: 2
     title: Bouncerto
     description: Draw walls, drop balls, and hear each bounce play a note.
     bullets:

@@ -1,0 +1,215 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1618 1000" role="img" aria-labelledby="title detail">
+  <title id="title">Blot</title>
+  <desc id="detail">Two dark figures face each other across the fold with carmine pooled between them. They close into one horned head around a white gap, then part again.</desc>
+  <style>
+    :root, svg {
+      color-scheme: light dark;
+      --ink: light-dark(#1a1814, #e8e3d5);
+      --ground: light-dark(#fbf7ec, #0e0e0d);
+      --red: light-dark(#c1432e, #d9553f);
+    }
+    :root[data-color-scheme="light"], svg[data-color-scheme="light"] { color-scheme: only light; }
+    :root[data-color-scheme="dark"], svg[data-color-scheme="dark"] { color-scheme: only dark; }
+    text {
+      font-family: Geist, Inter, 'Helvetica Neue', Arial, sans-serif;
+      font-size: 236px;
+      font-weight: 720;
+      letter-spacing: -0.06em;
+      text-anchor: middle;
+    }
+    tspan { letter-spacing: 0; }
+    circle { fill: #fff; }
+    .air { fill: #000; }
+    @media (prefers-reduced-motion: no-preference) {
+      circle { animation: glide 6s ease-in-out infinite; }
+    }
+    @keyframes glide { 47%, 53% { transform: var(--to); } }
+    .s0{transform:translate(19px,-300px) scale(18.1);--to:translate(225px,-234px) scale(111.2)}
+    .s1{transform:translate(43px,-305px) scale(17.7);--to:translate(226px,-226px) scale(107.2)}
+    .s2{transform:translate(66px,-309px) scale(16.6);--to:translate(228px,-217px) scale(96.9)}
+    .s3{transform:translate(89px,-313px) scale(15.0);--to:translate(230px,-209px) scale(82.8)}
+    .s4{transform:translate(112px,-318px) scale(13.3);--to:translate(231px,-201px) scale(67.4)}
+    .s5{transform:translate(136px,-322px) scale(11.8);--to:translate(233px,-192px) scale(53.3)}
+    .s6{transform:translate(159px,-326px) scale(10.7);--to:translate(234px,-184px) scale(43.0)}
+    .s7{transform:translate(183px,-329px) scale(10.2);--to:translate(236px,-176px) scale(38.9)}
+    .s8{transform:translate(225px,-269px) scale(25.1);--to:translate(255px,-161px) scale(78.8)}
+    .s9{transform:translate(239px,-244px) scale(25.2);--to:translate(255px,-142px) scale(78.9)}
+    .s10{transform:translate(253px,-219px) scale(25.2);--to:translate(253px,-123px) scale(79.3)}
+    .s11{transform:translate(265px,-193px) scale(25.3);--to:translate(251px,-104px) scale(79.9)}
+    .s12{transform:translate(275px,-166px) scale(25.3);--to:translate(247px,-85px) scale(80.5)}
+    .s13{transform:translate(285px,-139px) scale(25.4);--to:translate(243px,-67px) scale(81.1)}
+    .s14{transform:translate(293px,-112px) scale(25.4);--to:translate(238px,-49px) scale(81.5)}
+    .s15{transform:translate(299px,-83px) scale(25.5);--to:translate(232px,-31px) scale(81.6)}
+    .s16{transform:translate(255px,-110px) scale(19.8);--to:translate(187px,-44px) scale(57.7)}
+    .s17{transform:translate(264px,-94px) scale(19.8);--to:translate(182px,-30px) scale(57.7)}
+    .s18{transform:translate(275px,-79px) scale(19.7);--to:translate(178px,-16px) scale(57.6)}
+    .s19{transform:translate(287px,-66px) scale(19.5);--to:translate(175px,-2px) scale(57.5)}
+    .s20{transform:translate(301px,-54px) scale(19.4);--to:translate(173px,12px) scale(57.4)}
+    .s21{transform:translate(317px,-44px) scale(19.3);--to:translate(172px,26px) scale(57.3)}
+    .s22{transform:translate(333px,-35px) scale(19.2);--to:translate(172px,41px) scale(57.2)}
+    .s23{transform:translate(298px,43px) scale(85.8);--to:translate(180px,51px) scale(152.4)}
+    .s24{transform:translate(336px,98px) scale(80.3);--to:translate(164px,90px) scale(142.1)}
+    .s25{transform:translate(361px,155px) scale(67.2);--to:translate(146px,127px) scale(117.6)}
+    .s26{transform:translate(371px,215px) scale(51.6);--to:translate(124px,163px) scale(88.3)}
+    .s27{transform:translate(367px,277px) scale(38.5);--to:translate(100px,197px) scale(63.8)}
+    .s28{transform:translate(349px,341px) scale(33.0);--to:translate(73px,229px) scale(53.5)}
+    .s29{transform:translate(69px,-310px) scale(5.7);--to:translate(229px,-215px) scale(11.8)}
+    .s30{transform:translate(80px,-316px) scale(5.7);--to:translate(253px,-234px) scale(11.5)}
+    .s31{transform:translate(89px,-322px) scale(5.6);--to:translate(278px,-254px) scale(10.9)}
+    .s32{transform:translate(98px,-330px) scale(0.0);--to:translate(302px,-274px) scale(10.0)}
+    .s33{transform:translate(106px,-339px) scale(0.0);--to:translate(325px,-295px) scale(9.0)}
+    .s34{transform:translate(112px,-348px) scale(0.0);--to:translate(349px,-316px) scale(8.1)}
+    .s35{transform:translate(118px,-359px) scale(0.0);--to:translate(372px,-337px) scale(7.5)}
+    .s36{transform:translate(122px,-370px) scale(0.0);--to:translate(394px,-359px) scale(7.2)}
+    .s37{transform:translate(130px,-287px) scale(9.0);--to:translate(183px,-203px) scale(29.7)}
+    .s38{transform:translate(141px,-270px) scale(9.0);--to:translate(159px,-201px) scale(29.0)}
+    .s39{transform:translate(147px,-255px) scale(8.8);--to:translate(134px,-201px) scale(27.0)}
+    .s40{transform:translate(148px,-241px) scale(8.5);--to:translate(111px,-204px) scale(24.4)}
+    .s41{transform:translate(145px,-228px) scale(8.3);--to:translate(88px,-210px) scale(21.5)}
+    .s42{transform:translate(137px,-216px) scale(8.0);--to:translate(66px,-218px) scale(18.8)}
+    .s43{transform:translate(125px,-205px) scale(7.8);--to:translate(44px,-229px) scale(16.9)}
+    .s44{transform:translate(108px,-195px) scale(7.8);--to:translate(23px,-243px) scale(16.1)}
+    .s45{transform:translate(249px,-226px) scale(9.5);--to:translate(253px,-127px) scale(32.6)}
+    .s46{transform:translate(266px,-224px) scale(9.8);--to:translate(277px,-142px) scale(32.5)}
+    .s47{transform:translate(280px,-226px) scale(10.4);--to:translate(297px,-158px) scale(32.1)}
+    .s48{transform:translate(291px,-231px) scale(11.3);--to:translate(314px,-177px) scale(31.6)}
+    .s49{transform:translate(298px,-238px) scale(12.2);--to:translate(328px,-198px) scale(31.0)}
+    .s50{transform:translate(302px,-249px) scale(13.1);--to:translate(339px,-221px) scale(30.5)}
+    .s51{transform:translate(303px,-263px) scale(13.8);--to:translate(347px,-246px) scale(30.1)}
+    .s52{transform:translate(301px,-280px) scale(14.0);--to:translate(352px,-273px) scale(29.9)}
+    .s53{transform:translate(276px,-142px) scale(21.2);--to:translate(231px,-68px) scale(51.1)}
+    .s54{transform:translate(262px,-143px) scale(21.0);--to:translate(191px,-87px) scale(48.8)}
+    .s55{transform:translate(248px,-145px) scale(20.5);--to:translate(150px,-100px) scale(43.2)}
+    .s56{transform:translate(234px,-148px) scale(20.0);--to:translate(108px,-107px) scale(36.5)}
+    .s57{transform:translate(221px,-153px) scale(19.5);--to:translate(66px,-108px) scale(30.9)}
+    .s58{transform:translate(207px,-158px) scale(19.3);--to:translate(22px,-104px) scale(28.6)}
+    .s59{transform:translate(260px,-108px) scale(12.6);--to:translate(193px,-38px) scale(25.3)}
+    .s60{transform:translate(274px,-99px) scale(13.0);--to:translate(219px,-37px) scale(25.3)}
+    .s61{transform:translate(286px,-94px) scale(13.9);--to:translate(243px,-41px) scale(25.2)}
+    .s62{transform:translate(296px,-95px) scale(15.2);--to:translate(265px,-49px) scale(25.0)}
+    .s63{transform:translate(304px,-101px) scale(16.4);--to:translate(284px,-61px) scale(24.8)}
+    .s64{transform:translate(310px,-111px) scale(17.3);--to:translate(302px,-78px) scale(24.7)}
+    .s65{transform:translate(315px,-127px) scale(17.7);--to:translate(317px,-99px) scale(24.7)}
+    .s66{transform:translate(301px,-53px) scale(6.1);--to:translate(157px,-2px) scale(13.7)}
+    .s67{transform:translate(299px,-64px) scale(6.1);--to:translate(132px,-20px) scale(13.4)}
+    .s68{transform:translate(295px,-73px) scale(6.0);--to:translate(108px,-39px) scale(12.6)}
+    .s69{transform:translate(290px,-79px) scale(5.9);--to:translate(86px,-60px) scale(11.6)}
+    .s70{transform:translate(284px,-83px) scale(5.8);--to:translate(66px,-82px) scale(10.4)}
+    .s71{transform:translate(276px,-84px) scale(5.7);--to:translate(47px,-106px) scale(9.3)}
+    .s72{transform:translate(267px,-83px) scale(5.7);--to:translate(30px,-131px) scale(8.5)}
+    .s73{transform:translate(256px,-80px) scale(5.7);--to:translate(15px,-158px) scale(8.2)}
+    .s74{transform:translate(358px,147px) scale(48.1);--to:translate(166px,88px) scale(60.1)}
+    .s75{transform:translate(386px,153px) scale(47.5);--to:translate(216px,89px) scale(58.1)}
+    .s76{transform:translate(411px,153px) scale(45.9);--to:translate(262px,84px) scale(53.1)}
+    .s77{transform:translate(433px,148px) scale(43.7);--to:translate(306px,72px) scale(46.3)}
+    .s78{transform:translate(451px,138px) scale(41.3);--to:translate(347px,53px) scale(38.8)}
+    .s79{transform:translate(467px,122px) scale(39.1);--to:translate(384px,28px) scale(31.9)}
+    .s80{transform:translate(480px,100px) scale(37.6);--to:translate(419px,-4px) scale(26.9)}
+    .s81{transform:translate(490px,74px) scale(36.9);--to:translate(450px,-43px) scale(24.9)}
+    .s82{transform:translate(350px,322px) scale(32.7);--to:translate(87px,206px) scale(69.7)}
+    .s83{transform:translate(321px,324px) scale(40.4);--to:translate(72px,189px) scale(63.7)}
+    .s84{transform:translate(295px,312px) scale(48.2);--to:translate(61px,170px) scale(57.6)}
+    .s85{transform:translate(120px,-365px) scale(0.0);--to:translate(391px,-354px) scale(15.6)}
+    .s86{transform:translate(139px,-379px) scale(0.0);--to:translate(403px,-360px) scale(14.1)}
+    .s87{transform:translate(159px,-366px) scale(0.0);--to:translate(414px,-353px) scale(12.7)}
+    .s88{transform:translate(110px,-196px) scale(0.0);--to:translate(40px,-232px) scale(30.9)}
+    .s89{transform:translate(104px,-173px) scale(0.0);--to:translate(21px,-239px) scale(24.6)}
+    .s90{transform:translate(81px,-170px) scale(0.0);--to:translate(22px,-260px) scale(18.3)}
+    .s91{transform:translate(295px,-234px) scale(0.0);--to:translate(336px,-214px) scale(35.1)}
+    .s92{transform:translate(280px,-247px) scale(0.0);--to:translate(323px,-231px) scale(30.2)}
+    .s93{transform:translate(275px,-262px) scale(0.0);--to:translate(313px,-249px) scale(21.0)}
+    .s94{transform:translate(278px,-281px) scale(0.0);--to:translate(306px,-269px) scale(16.0)}
+    .s95{transform:translate(227px,-154px) scale(6.7);--to:translate(58px,-111px) scale(43.7)}
+    .s96{transform:translate(229px,-167px) scale(6.6);--to:translate(54px,-119px) scale(42.9)}
+    .s97{transform:translate(228px,-179px) scale(6.6);--to:translate(49px,-127px) scale(40.7)}
+    .s98{transform:translate(225px,-190px) scale(6.5);--to:translate(44px,-134px) scale(37.7)}
+    .s99{transform:translate(220px,-200px) scale(6.5);--to:translate(38px,-140px) scale(34.4)}
+    .s100{transform:translate(212px,-208px) scale(6.4);--to:translate(31px,-146px) scale(31.4)}
+    .s101{transform:translate(203px,-216px) scale(6.4);--to:translate(24px,-151px) scale(29.2)}
+    .s102{transform:translate(191px,-222px) scale(6.3);--to:translate(16px,-156px) scale(28.4)}
+    .s103{transform:translate(314px,-124px) scale(6.6);--to:translate(308px,-91px) scale(30.2)}
+    .s104{transform:translate(315px,-130px) scale(6.5);--to:translate(308px,-96px) scale(29.4)}
+    .s105{transform:translate(316px,-135px) scale(6.4);--to:translate(308px,-101px) scale(27.5)}
+    .s106{transform:translate(317px,-140px) scale(6.1);--to:translate(308px,-106px) scale(25.0)}
+    .s107{transform:translate(318px,-146px) scale(5.9);--to:translate(309px,-111px) scale(22.2)}
+    .s108{transform:translate(319px,-151px) scale(5.6);--to:translate(309px,-116px) scale(19.6)}
+    .s109{transform:translate(320px,-156px) scale(0.0);--to:translate(310px,-120px) scale(17.7)}
+    .s110{transform:translate(321px,-162px) scale(0.0);--to:translate(312px,-125px) scale(17.0)}
+    .s111{transform:translate(53px,-98px) scale(0.0);--to:translate(53px,-98px) scale(13.4)}
+    .s112{transform:translate(54px,-111px) scale(0.0);--to:translate(54px,-111px) scale(13.5)}
+    .s113{transform:translate(59px,-122px) scale(0.0);--to:translate(59px,-122px) scale(13.7)}
+    .s114{transform:translate(68px,-131px) scale(0.0);--to:translate(68px,-131px) scale(13.8)}
+    .s115{transform:translate(472px,120px) scale(21.5);--to:translate(379px,32px) scale(63.6)}
+    .s116{transform:translate(453px,108px) scale(21.0);--to:translate(370px,22px) scale(60.0)}
+    .s117{transform:translate(441px,95px) scale(19.8);--to:translate(365px,11px) scale(51.6)}
+    .s118{transform:translate(438px,79px) scale(18.3);--to:translate(365px,-0px) scale(41.6)}
+    .s119{transform:translate(443px,63px) scale(17.1);--to:translate(369px,-11px) scale(33.1)}
+    .s120{transform:translate(457px,44px) scale(16.6);--to:translate(378px,-23px) scale(29.6)}
+    .s121{transform:translate(319px,327px) scale(13.1);--to:translate(72px,189px) scale(39.0)}
+    .s122{transform:translate(304px,323px) scale(13.0);--to:translate(61px,182px) scale(38.0)}
+    .s123{transform:translate(293px,317px) scale(12.8);--to:translate(53px,174px) scale(35.5)}
+    .s124{transform:translate(285px,310px) scale(12.5);--to:translate(48px,165px) scale(32.1)}
+    .s125{transform:translate(281px,301px) scale(12.1);--to:translate(45px,155px) scale(28.3)}
+    .s126{transform:translate(280px,290px) scale(11.8);--to:translate(45px,145px) scale(24.9)}
+    .s127{transform:translate(282px,278px) scale(11.6);--to:translate(47px,133px) scale(22.3)}
+    .s128{transform:translate(288px,264px) scale(11.5);--to:translate(51px,122px) scale(21.4)}
+    .s129{transform:translate(0px,-83px) scale(54.6);--to:translate(0px,-367px) scale(39.7)}
+    .s130{transform:translate(5px,-60px) scale(56.7);--to:translate(7px,-294px) scale(41.8)}
+    .s131{transform:translate(8px,-38px) scale(62.1);--to:translate(12px,-222px) scale(47.2)}
+    .s132{transform:translate(9px,-16px) scale(69.5);--to:translate(13px,-149px) scale(54.7)}
+    .s133{transform:translate(8px,5px) scale(77.5);--to:translate(12px,-76px) scale(62.8)}
+    .s134{transform:translate(4px,27px) scale(84.9);--to:translate(8px,-4px) scale(70.3)}
+    .s135{transform:translate(-1px,49px) scale(90.3);--to:translate(2px,68px) scale(75.7)}
+    .s136{transform:translate(-8px,70px) scale(92.4);--to:translate(-8px,141px) scale(77.8)}
+    .s137{transform:translate(636px,-54px) scale(0.0);--to:translate(636px,-54px) scale(15.5)}
+    .s138{transform:translate(576px,-66px) scale(0.0);--to:translate(576px,-66px) scale(14.7)}
+    .s139{transform:translate(518px,-70px) scale(0.0);--to:translate(518px,-70px) scale(12.9)}
+    .s140{transform:translate(460px,-66px) scale(0.0);--to:translate(460px,-66px) scale(10.4)}
+    .s141{transform:translate(405px,-55px) scale(0.0);--to:translate(405px,-55px) scale(7.6)}
+    .s142{transform:translate(0px,-125px) scale(53.5);--to:translate(0px,-125px) scale(0.0)}
+    .s143{transform:translate(11px,-89px) scale(50.7);--to:translate(11px,-89px) scale(0.0)}
+    .s144{transform:translate(16px,-53px) scale(44.5);--to:translate(16px,-53px) scale(0.0)}
+    .s145{transform:translate(13px,-17px) scale(38.4);--to:translate(13px,-17px) scale(0.0)}
+    .s146{transform:translate(5px,19px) scale(35.6);--to:translate(5px,19px) scale(0.0)}
+    .s147{transform:translate(335px,-329px) scale(15.7);--to:translate(402px,-331px) scale(16.1)}
+    .s148{transform:translate(341px,-337px) scale(13.7);--to:translate(409px,-339px) scale(14.1)}
+    .s149{transform:translate(347px,-344px) scale(11.7);--to:translate(416px,-346px) scale(12.0)}
+    .s150{transform:translate(221px,-125px) scale(7.1);--to:translate(18px,-224px) scale(13.4)}
+    .s151{transform:translate(217px,-130px) scale(6.4);--to:translate(14px,-233px) scale(11.8)}
+    .s152{transform:translate(213px,-135px) scale(5.7);--to:translate(11px,-242px) scale(10.1)}
+    .c0{transform:translate(16px,294px) scale(90.2);--to:translate(38px,243px) scale(0.0)}
+    .c1{transform:translate(57px,238px) scale(87.4);--to:translate(71px,242px) scale(0.0)}
+    .c2{transform:translate(65px,170px) scale(84.6);--to:translate(61px,212px) scale(0.0)}
+    .c3{transform:translate(208px,80px) scale(48.0);--to:translate(107px,29px) scale(48.0)}
+    .c4{transform:translate(236px,57px) scale(47.7);--to:translate(146px,28px) scale(47.7)}
+    .c5{transform:translate(260px,30px) scale(47.1);--to:translate(179px,14px) scale(47.1)}
+    .c6{transform:translate(281px,-1px) scale(46.7);--to:translate(206px,-15px) scale(46.7)}
+  </style>
+  <defs>
+    <filter id="press-soot" filterUnits="userSpaceOnUse" x="-571" y="-423" width="1142" height="842" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves="3" seed="4" result="tooth"/>
+      <feGaussianBlur in="SourceGraphic" stdDeviation="7"/>
+      <feDisplacementMap in2="tooth" scale="46" xChannelSelector="R" yChannelSelector="G"/>
+      <feGaussianBlur stdDeviation="1.6"/>
+      <feColorMatrix values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 18 0 0 0 -7"/>
+    </filter>
+    <mask id="soot" maskUnits="userSpaceOnUse" x="-571" y="-423" width="1142" height="842">
+      <g filter="url(#press-soot)"><rect x="-571" y="-423" width="1142" height="842"/><g><circle class="s0" r="1"/><circle class="s1" r="1"/><circle class="s2" r="1"/><circle class="s3" r="1"/><circle class="s4" r="1"/><circle class="s5" r="1"/><circle class="s6" r="1"/><circle class="s7" r="1"/><circle class="s8" r="1"/><circle class="s9" r="1"/><circle class="s10" r="1"/><circle class="s11" r="1"/><circle class="s12" r="1"/><circle class="s13" r="1"/><circle class="s14" r="1"/><circle class="s15" r="1"/><circle class="s16" r="1"/><circle class="s17" r="1"/><circle class="s18" r="1"/><circle class="s19" r="1"/><circle class="s20" r="1"/><circle class="s21" r="1"/><circle class="s22" r="1"/><circle class="s23" r="1"/><circle class="s24" r="1"/><circle class="s25" r="1"/><circle class="s26" r="1"/><circle class="s27" r="1"/><circle class="s28" r="1"/><circle class="s29" r="1"/><circle class="s30" r="1"/><circle class="s31" r="1"/><circle class="s32" r="1"/><circle class="s33" r="1"/><circle class="s34" r="1"/><circle class="s35" r="1"/><circle class="s36" r="1"/><circle class="s37" r="1"/><circle class="s38" r="1"/><circle class="s39" r="1"/><circle class="s40" r="1"/><circle class="s41" r="1"/><circle class="s42" r="1"/><circle class="s43" r="1"/><circle class="s44" r="1"/><circle class="s45" r="1"/><circle class="s46" r="1"/><circle class="s47" r="1"/><circle class="s48" r="1"/><circle class="s49" r="1"/><circle class="s50" r="1"/><circle class="s51" r="1"/><circle class="s52" r="1"/><circle class="s53" r="1"/><circle class="s54" r="1"/><circle class="s55" r="1"/><circle class="s56" r="1"/><circle class="s57" r="1"/><circle class="s58" r="1"/><circle class="s59" r="1"/><circle class="s60" r="1"/><circle class="s61" r="1"/><circle class="s62" r="1"/><circle class="s63" r="1"/><circle class="s64" r="1"/><circle class="s65" r="1"/><circle class="s66" r="1"/><circle class="s67" r="1"/><circle class="s68" r="1"/><circle class="s69" r="1"/><circle class="s70" r="1"/><circle class="s71" r="1"/><circle class="s72" r="1"/><circle class="s73" r="1"/><circle class="s74" r="1"/><circle class="s75" r="1"/><circle class="s76" r="1"/><circle class="s77" r="1"/><circle class="s78" r="1"/><circle class="s79" r="1"/><circle class="s80" r="1"/><circle class="s81" r="1"/><circle class="s82" r="1"/><circle class="s83" r="1"/><circle class="s84" r="1"/><circle class="s85" r="1"/><circle class="s86" r="1"/><circle class="s87" r="1"/><circle class="s88" r="1"/><circle class="s89" r="1"/><circle class="s90" r="1"/><circle class="s91" r="1"/><circle class="s92" r="1"/><circle class="s93" r="1"/><circle class="s94" r="1"/><circle class="s95" r="1"/><circle class="s96" r="1"/><circle class="s97" r="1"/><circle class="s98" r="1"/><circle class="s99" r="1"/><circle class="s100" r="1"/><circle class="s101" r="1"/><circle class="s102" r="1"/><circle class="s103" r="1"/><circle class="s104" r="1"/><circle class="s105" r="1"/><circle class="s106" r="1"/><circle class="s107" r="1"/><circle class="s108" r="1"/><circle class="s109" r="1"/><circle class="s110" r="1"/><circle class="s111" r="1"/><circle class="s112" r="1"/><circle class="s113" r="1"/><circle class="s114" r="1"/><circle class="s115" r="1"/><circle class="s116" r="1"/><circle class="s117" r="1"/><circle class="s118" r="1"/><circle class="s119" r="1"/><circle class="s120" r="1"/><circle class="s121" r="1"/><circle class="s122" r="1"/><circle class="s123" r="1"/><circle class="s124" r="1"/><circle class="s125" r="1"/><circle class="s126" r="1"/><circle class="s127" r="1"/><circle class="s128" r="1"/><circle class="s129 air" r="1"/><circle class="s130 air" r="1"/><circle class="s131 air" r="1"/><circle class="s132 air" r="1"/><circle class="s133 air" r="1"/><circle class="s134 air" r="1"/><circle class="s135 air" r="1"/><circle class="s136 air" r="1"/><circle class="s137 air" r="1"/><circle class="s138 air" r="1"/><circle class="s139 air" r="1"/><circle class="s140 air" r="1"/><circle class="s141 air" r="1"/><circle class="s142" r="1"/><circle class="s143" r="1"/><circle class="s144" r="1"/><circle class="s145" r="1"/><circle class="s146" r="1"/><circle class="s147" r="1"/><circle class="s148" r="1"/><circle class="s149" r="1"/><circle class="s150" r="1"/><circle class="s151" r="1"/><circle class="s152" r="1"/></g><g transform="scale(-1 1)"><circle class="s0" r="1"/><circle class="s1" r="1"/><circle class="s2" r="1"/><circle class="s3" r="1"/><circle class="s4" r="1"/><circle class="s5" r="1"/><circle class="s6" r="1"/><circle class="s7" r="1"/><circle class="s8" r="1"/><circle class="s9" r="1"/><circle class="s10" r="1"/><circle class="s11" r="1"/><circle class="s12" r="1"/><circle class="s13" r="1"/><circle class="s14" r="1"/><circle class="s15" r="1"/><circle class="s16" r="1"/><circle class="s17" r="1"/><circle class="s18" r="1"/><circle class="s19" r="1"/><circle class="s20" r="1"/><circle class="s21" r="1"/><circle class="s22" r="1"/><circle class="s23" r="1"/><circle class="s24" r="1"/><circle class="s25" r="1"/><circle class="s26" r="1"/><circle class="s27" r="1"/><circle class="s28" r="1"/><circle class="s29" r="1"/><circle class="s30" r="1"/><circle class="s31" r="1"/><circle class="s32" r="1"/><circle class="s33" r="1"/><circle class="s34" r="1"/><circle class="s35" r="1"/><circle class="s36" r="1"/><circle class="s37" r="1"/><circle class="s38" r="1"/><circle class="s39" r="1"/><circle class="s40" r="1"/><circle class="s41" r="1"/><circle class="s42" r="1"/><circle class="s43" r="1"/><circle class="s44" r="1"/><circle class="s45" r="1"/><circle class="s46" r="1"/><circle class="s47" r="1"/><circle class="s48" r="1"/><circle class="s49" r="1"/><circle class="s50" r="1"/><circle class="s51" r="1"/><circle class="s52" r="1"/><circle class="s53" r="1"/><circle class="s54" r="1"/><circle class="s55" r="1"/><circle class="s56" r="1"/><circle class="s57" r="1"/><circle class="s58" r="1"/><circle class="s59" r="1"/><circle class="s60" r="1"/><circle class="s61" r="1"/><circle class="s62" r="1"/><circle class="s63" r="1"/><circle class="s64" r="1"/><circle class="s65" r="1"/><circle class="s66" r="1"/><circle class="s67" r="1"/><circle class="s68" r="1"/><circle class="s69" r="1"/><circle class="s70" r="1"/><circle class="s71" r="1"/><circle class="s72" r="1"/><circle class="s73" r="1"/><circle class="s74" r="1"/><circle class="s75" r="1"/><circle class="s76" r="1"/><circle class="s77" r="1"/><circle class="s78" r="1"/><circle class="s79" r="1"/><circle class="s80" r="1"/><circle class="s81" r="1"/><circle class="s82" r="1"/><circle class="s83" r="1"/><circle class="s84" r="1"/><circle class="s85" r="1"/><circle class="s86" r="1"/><circle class="s87" r="1"/><circle class="s88" r="1"/><circle class="s89" r="1"/><circle class="s90" r="1"/><circle class="s91" r="1"/><circle class="s92" r="1"/><circle class="s93" r="1"/><circle class="s94" r="1"/><circle class="s95" r="1"/><circle class="s96" r="1"/><circle class="s97" r="1"/><circle class="s98" r="1"/><circle class="s99" r="1"/><circle class="s100" r="1"/><circle class="s101" r="1"/><circle class="s102" r="1"/><circle class="s103" r="1"/><circle class="s104" r="1"/><circle class="s105" r="1"/><circle class="s106" r="1"/><circle class="s107" r="1"/><circle class="s108" r="1"/><circle class="s109" r="1"/><circle class="s110" r="1"/><circle class="s111" r="1"/><circle class="s112" r="1"/><circle class="s113" r="1"/><circle class="s114" r="1"/><circle class="s115" r="1"/><circle class="s116" r="1"/><circle class="s117" r="1"/><circle class="s118" r="1"/><circle class="s119" r="1"/><circle class="s120" r="1"/><circle class="s121" r="1"/><circle class="s122" r="1"/><circle class="s123" r="1"/><circle class="s124" r="1"/><circle class="s125" r="1"/><circle class="s126" r="1"/><circle class="s127" r="1"/><circle class="s128" r="1"/><circle class="s129 air" r="1"/><circle class="s130 air" r="1"/><circle class="s131 air" r="1"/><circle class="s132 air" r="1"/><circle class="s133 air" r="1"/><circle class="s134 air" r="1"/><circle class="s135 air" r="1"/><circle class="s136 air" r="1"/><circle class="s137 air" r="1"/><circle class="s138 air" r="1"/><circle class="s139 air" r="1"/><circle class="s140 air" r="1"/><circle class="s141 air" r="1"/><circle class="s142" r="1"/><circle class="s143" r="1"/><circle class="s144" r="1"/><circle class="s145" r="1"/><circle class="s146" r="1"/><circle class="s147" r="1"/><circle class="s148" r="1"/><circle class="s149" r="1"/><circle class="s150" r="1"/><circle class="s151" r="1"/><circle class="s152" r="1"/></g></g>
+    </mask>
+    <filter id="press-carmine" filterUnits="userSpaceOnUse" x="-372" y="-107" width="744" height="535" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves="3" seed="4" result="tooth"/>
+      <feGaussianBlur in="SourceGraphic" stdDeviation="7"/>
+      <feDisplacementMap in2="tooth" scale="46" xChannelSelector="R" yChannelSelector="G"/>
+      <feGaussianBlur stdDeviation="1.6"/>
+      <feColorMatrix values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 18 0 0 0 -7"/>
+    </filter>
+    <mask id="carmine" maskUnits="userSpaceOnUse" x="-372" y="-107" width="744" height="535">
+      <g filter="url(#press-carmine)"><rect x="-372" y="-107" width="744" height="535"/><g><circle class="c0" r="1"/><circle class="c1" r="1"/><circle class="c2" r="1"/><circle class="c3" r="1"/><circle class="c4" r="1"/><circle class="c5" r="1"/><circle class="c6" r="1"/></g><g transform="scale(-1 1)"><circle class="c0" r="1"/><circle class="c1" r="1"/><circle class="c2" r="1"/><circle class="c3" r="1"/><circle class="c4" r="1"/><circle class="c5" r="1"/><circle class="c6" r="1"/></g></g>
+    </mask>
+  </defs>
+  <g transform="translate(809 500)">
+    <text x="-6" y="85" fill="var(--ink)">Blo<tspan>t</tspan></text>
+    <g mask="url(#soot)"><rect x="-571" y="-423" width="1142" height="842" fill="var(--ink)"/><text x="-6" y="85" fill="var(--ground)">Blo<tspan>t</tspan></text></g>
+    <g mask="url(#carmine)"><rect x="-372" y="-107" width="744" height="535" fill="var(--red)"/><text x="-6" y="85" fill="var(--ground)">Blo<tspan>t</tspan></text></g>
+  </g>
+</svg>
