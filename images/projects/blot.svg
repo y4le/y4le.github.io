@@ -1,12 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1618 1000" role="img" aria-labelledby="title detail">
   <title id="title">Blot</title>
-  <desc id="detail">Two dark figures face each other across the fold with carmine pooled between them. They close into one horned head around a white gap, then part again.</desc>
+  <desc id="detail">A monochrome inkblot orbits smoothly through blot space, parting around the centered Blot wordmark and closing back behind it in a continuous loop.</desc>
   <style>
     :root, svg {
       color-scheme: light dark;
       --ink: light-dark(#1a1814, #e8e3d5);
       --ground: light-dark(#fbf7ec, #0e0e0d);
-      --red: light-dark(#c1432e, #d9553f);
     }
     :root[data-color-scheme="light"], svg[data-color-scheme="light"] { color-scheme: only light; }
     :root[data-color-scheme="dark"], svg[data-color-scheme="dark"] { color-scheme: only dark; }
@@ -21,195 +20,180 @@
     circle { fill: #fff; }
     .air { fill: #000; }
     @media (prefers-reduced-motion: no-preference) {
-      circle { animation: glide 6s ease-in-out infinite; }
+      circle { animation: orbit 7s linear infinite; }
     }
-    @keyframes glide { 47%, 53% { transform: var(--to); } }
-    .s0{transform:translate(19px,-300px) scale(18.1);--to:translate(225px,-234px) scale(111.2)}
-    .s1{transform:translate(43px,-305px) scale(17.7);--to:translate(226px,-226px) scale(107.2)}
-    .s2{transform:translate(66px,-309px) scale(16.6);--to:translate(228px,-217px) scale(96.9)}
-    .s3{transform:translate(89px,-313px) scale(15.0);--to:translate(230px,-209px) scale(82.8)}
-    .s4{transform:translate(112px,-318px) scale(13.3);--to:translate(231px,-201px) scale(67.4)}
-    .s5{transform:translate(136px,-322px) scale(11.8);--to:translate(233px,-192px) scale(53.3)}
-    .s6{transform:translate(159px,-326px) scale(10.7);--to:translate(234px,-184px) scale(43.0)}
-    .s7{transform:translate(183px,-329px) scale(10.2);--to:translate(236px,-176px) scale(38.9)}
-    .s8{transform:translate(225px,-269px) scale(25.1);--to:translate(255px,-161px) scale(78.8)}
-    .s9{transform:translate(239px,-244px) scale(25.2);--to:translate(255px,-142px) scale(78.9)}
-    .s10{transform:translate(253px,-219px) scale(25.2);--to:translate(253px,-123px) scale(79.3)}
-    .s11{transform:translate(265px,-193px) scale(25.3);--to:translate(251px,-104px) scale(79.9)}
-    .s12{transform:translate(275px,-166px) scale(25.3);--to:translate(247px,-85px) scale(80.5)}
-    .s13{transform:translate(285px,-139px) scale(25.4);--to:translate(243px,-67px) scale(81.1)}
-    .s14{transform:translate(293px,-112px) scale(25.4);--to:translate(238px,-49px) scale(81.5)}
-    .s15{transform:translate(299px,-83px) scale(25.5);--to:translate(232px,-31px) scale(81.6)}
-    .s16{transform:translate(255px,-110px) scale(19.8);--to:translate(187px,-44px) scale(57.7)}
-    .s17{transform:translate(264px,-94px) scale(19.8);--to:translate(182px,-30px) scale(57.7)}
-    .s18{transform:translate(275px,-79px) scale(19.7);--to:translate(178px,-16px) scale(57.6)}
-    .s19{transform:translate(287px,-66px) scale(19.5);--to:translate(175px,-2px) scale(57.5)}
-    .s20{transform:translate(301px,-54px) scale(19.4);--to:translate(173px,12px) scale(57.4)}
-    .s21{transform:translate(317px,-44px) scale(19.3);--to:translate(172px,26px) scale(57.3)}
-    .s22{transform:translate(333px,-35px) scale(19.2);--to:translate(172px,41px) scale(57.2)}
-    .s23{transform:translate(298px,43px) scale(85.8);--to:translate(180px,51px) scale(152.4)}
-    .s24{transform:translate(336px,98px) scale(80.3);--to:translate(164px,90px) scale(142.1)}
-    .s25{transform:translate(361px,155px) scale(67.2);--to:translate(146px,127px) scale(117.6)}
-    .s26{transform:translate(371px,215px) scale(51.6);--to:translate(124px,163px) scale(88.3)}
-    .s27{transform:translate(367px,277px) scale(38.5);--to:translate(100px,197px) scale(63.8)}
-    .s28{transform:translate(349px,341px) scale(33.0);--to:translate(73px,229px) scale(53.5)}
-    .s29{transform:translate(69px,-310px) scale(5.7);--to:translate(229px,-215px) scale(11.8)}
-    .s30{transform:translate(80px,-316px) scale(5.7);--to:translate(253px,-234px) scale(11.5)}
-    .s31{transform:translate(89px,-322px) scale(5.6);--to:translate(278px,-254px) scale(10.9)}
-    .s32{transform:translate(98px,-330px) scale(0.0);--to:translate(302px,-274px) scale(10.0)}
-    .s33{transform:translate(106px,-339px) scale(0.0);--to:translate(325px,-295px) scale(9.0)}
-    .s34{transform:translate(112px,-348px) scale(0.0);--to:translate(349px,-316px) scale(8.1)}
-    .s35{transform:translate(118px,-359px) scale(0.0);--to:translate(372px,-337px) scale(7.5)}
-    .s36{transform:translate(122px,-370px) scale(0.0);--to:translate(394px,-359px) scale(7.2)}
-    .s37{transform:translate(130px,-287px) scale(9.0);--to:translate(183px,-203px) scale(29.7)}
-    .s38{transform:translate(141px,-270px) scale(9.0);--to:translate(159px,-201px) scale(29.0)}
-    .s39{transform:translate(147px,-255px) scale(8.8);--to:translate(134px,-201px) scale(27.0)}
-    .s40{transform:translate(148px,-241px) scale(8.5);--to:translate(111px,-204px) scale(24.4)}
-    .s41{transform:translate(145px,-228px) scale(8.3);--to:translate(88px,-210px) scale(21.5)}
-    .s42{transform:translate(137px,-216px) scale(8.0);--to:translate(66px,-218px) scale(18.8)}
-    .s43{transform:translate(125px,-205px) scale(7.8);--to:translate(44px,-229px) scale(16.9)}
-    .s44{transform:translate(108px,-195px) scale(7.8);--to:translate(23px,-243px) scale(16.1)}
-    .s45{transform:translate(249px,-226px) scale(9.5);--to:translate(253px,-127px) scale(32.6)}
-    .s46{transform:translate(266px,-224px) scale(9.8);--to:translate(277px,-142px) scale(32.5)}
-    .s47{transform:translate(280px,-226px) scale(10.4);--to:translate(297px,-158px) scale(32.1)}
-    .s48{transform:translate(291px,-231px) scale(11.3);--to:translate(314px,-177px) scale(31.6)}
-    .s49{transform:translate(298px,-238px) scale(12.2);--to:translate(328px,-198px) scale(31.0)}
-    .s50{transform:translate(302px,-249px) scale(13.1);--to:translate(339px,-221px) scale(30.5)}
-    .s51{transform:translate(303px,-263px) scale(13.8);--to:translate(347px,-246px) scale(30.1)}
-    .s52{transform:translate(301px,-280px) scale(14.0);--to:translate(352px,-273px) scale(29.9)}
-    .s53{transform:translate(276px,-142px) scale(21.2);--to:translate(231px,-68px) scale(51.1)}
-    .s54{transform:translate(262px,-143px) scale(21.0);--to:translate(191px,-87px) scale(48.8)}
-    .s55{transform:translate(248px,-145px) scale(20.5);--to:translate(150px,-100px) scale(43.2)}
-    .s56{transform:translate(234px,-148px) scale(20.0);--to:translate(108px,-107px) scale(36.5)}
-    .s57{transform:translate(221px,-153px) scale(19.5);--to:translate(66px,-108px) scale(30.9)}
-    .s58{transform:translate(207px,-158px) scale(19.3);--to:translate(22px,-104px) scale(28.6)}
-    .s59{transform:translate(260px,-108px) scale(12.6);--to:translate(193px,-38px) scale(25.3)}
-    .s60{transform:translate(274px,-99px) scale(13.0);--to:translate(219px,-37px) scale(25.3)}
-    .s61{transform:translate(286px,-94px) scale(13.9);--to:translate(243px,-41px) scale(25.2)}
-    .s62{transform:translate(296px,-95px) scale(15.2);--to:translate(265px,-49px) scale(25.0)}
-    .s63{transform:translate(304px,-101px) scale(16.4);--to:translate(284px,-61px) scale(24.8)}
-    .s64{transform:translate(310px,-111px) scale(17.3);--to:translate(302px,-78px) scale(24.7)}
-    .s65{transform:translate(315px,-127px) scale(17.7);--to:translate(317px,-99px) scale(24.7)}
-    .s66{transform:translate(301px,-53px) scale(6.1);--to:translate(157px,-2px) scale(13.7)}
-    .s67{transform:translate(299px,-64px) scale(6.1);--to:translate(132px,-20px) scale(13.4)}
-    .s68{transform:translate(295px,-73px) scale(6.0);--to:translate(108px,-39px) scale(12.6)}
-    .s69{transform:translate(290px,-79px) scale(5.9);--to:translate(86px,-60px) scale(11.6)}
-    .s70{transform:translate(284px,-83px) scale(5.8);--to:translate(66px,-82px) scale(10.4)}
-    .s71{transform:translate(276px,-84px) scale(5.7);--to:translate(47px,-106px) scale(9.3)}
-    .s72{transform:translate(267px,-83px) scale(5.7);--to:translate(30px,-131px) scale(8.5)}
-    .s73{transform:translate(256px,-80px) scale(5.7);--to:translate(15px,-158px) scale(8.2)}
-    .s74{transform:translate(358px,147px) scale(48.1);--to:translate(166px,88px) scale(60.1)}
-    .s75{transform:translate(386px,153px) scale(47.5);--to:translate(216px,89px) scale(58.1)}
-    .s76{transform:translate(411px,153px) scale(45.9);--to:translate(262px,84px) scale(53.1)}
-    .s77{transform:translate(433px,148px) scale(43.7);--to:translate(306px,72px) scale(46.3)}
-    .s78{transform:translate(451px,138px) scale(41.3);--to:translate(347px,53px) scale(38.8)}
-    .s79{transform:translate(467px,122px) scale(39.1);--to:translate(384px,28px) scale(31.9)}
-    .s80{transform:translate(480px,100px) scale(37.6);--to:translate(419px,-4px) scale(26.9)}
-    .s81{transform:translate(490px,74px) scale(36.9);--to:translate(450px,-43px) scale(24.9)}
-    .s82{transform:translate(350px,322px) scale(32.7);--to:translate(87px,206px) scale(69.7)}
-    .s83{transform:translate(321px,324px) scale(40.4);--to:translate(72px,189px) scale(63.7)}
-    .s84{transform:translate(295px,312px) scale(48.2);--to:translate(61px,170px) scale(57.6)}
-    .s85{transform:translate(120px,-365px) scale(0.0);--to:translate(391px,-354px) scale(15.6)}
-    .s86{transform:translate(139px,-379px) scale(0.0);--to:translate(403px,-360px) scale(14.1)}
-    .s87{transform:translate(159px,-366px) scale(0.0);--to:translate(414px,-353px) scale(12.7)}
-    .s88{transform:translate(110px,-196px) scale(0.0);--to:translate(40px,-232px) scale(30.9)}
-    .s89{transform:translate(104px,-173px) scale(0.0);--to:translate(21px,-239px) scale(24.6)}
-    .s90{transform:translate(81px,-170px) scale(0.0);--to:translate(22px,-260px) scale(18.3)}
-    .s91{transform:translate(295px,-234px) scale(0.0);--to:translate(336px,-214px) scale(35.1)}
-    .s92{transform:translate(280px,-247px) scale(0.0);--to:translate(323px,-231px) scale(30.2)}
-    .s93{transform:translate(275px,-262px) scale(0.0);--to:translate(313px,-249px) scale(21.0)}
-    .s94{transform:translate(278px,-281px) scale(0.0);--to:translate(306px,-269px) scale(16.0)}
-    .s95{transform:translate(227px,-154px) scale(6.7);--to:translate(58px,-111px) scale(43.7)}
-    .s96{transform:translate(229px,-167px) scale(6.6);--to:translate(54px,-119px) scale(42.9)}
-    .s97{transform:translate(228px,-179px) scale(6.6);--to:translate(49px,-127px) scale(40.7)}
-    .s98{transform:translate(225px,-190px) scale(6.5);--to:translate(44px,-134px) scale(37.7)}
-    .s99{transform:translate(220px,-200px) scale(6.5);--to:translate(38px,-140px) scale(34.4)}
-    .s100{transform:translate(212px,-208px) scale(6.4);--to:translate(31px,-146px) scale(31.4)}
-    .s101{transform:translate(203px,-216px) scale(6.4);--to:translate(24px,-151px) scale(29.2)}
-    .s102{transform:translate(191px,-222px) scale(6.3);--to:translate(16px,-156px) scale(28.4)}
-    .s103{transform:translate(314px,-124px) scale(6.6);--to:translate(308px,-91px) scale(30.2)}
-    .s104{transform:translate(315px,-130px) scale(6.5);--to:translate(308px,-96px) scale(29.4)}
-    .s105{transform:translate(316px,-135px) scale(6.4);--to:translate(308px,-101px) scale(27.5)}
-    .s106{transform:translate(317px,-140px) scale(6.1);--to:translate(308px,-106px) scale(25.0)}
-    .s107{transform:translate(318px,-146px) scale(5.9);--to:translate(309px,-111px) scale(22.2)}
-    .s108{transform:translate(319px,-151px) scale(5.6);--to:translate(309px,-116px) scale(19.6)}
-    .s109{transform:translate(320px,-156px) scale(0.0);--to:translate(310px,-120px) scale(17.7)}
-    .s110{transform:translate(321px,-162px) scale(0.0);--to:translate(312px,-125px) scale(17.0)}
-    .s111{transform:translate(53px,-98px) scale(0.0);--to:translate(53px,-98px) scale(13.4)}
-    .s112{transform:translate(54px,-111px) scale(0.0);--to:translate(54px,-111px) scale(13.5)}
-    .s113{transform:translate(59px,-122px) scale(0.0);--to:translate(59px,-122px) scale(13.7)}
-    .s114{transform:translate(68px,-131px) scale(0.0);--to:translate(68px,-131px) scale(13.8)}
-    .s115{transform:translate(472px,120px) scale(21.5);--to:translate(379px,32px) scale(63.6)}
-    .s116{transform:translate(453px,108px) scale(21.0);--to:translate(370px,22px) scale(60.0)}
-    .s117{transform:translate(441px,95px) scale(19.8);--to:translate(365px,11px) scale(51.6)}
-    .s118{transform:translate(438px,79px) scale(18.3);--to:translate(365px,-0px) scale(41.6)}
-    .s119{transform:translate(443px,63px) scale(17.1);--to:translate(369px,-11px) scale(33.1)}
-    .s120{transform:translate(457px,44px) scale(16.6);--to:translate(378px,-23px) scale(29.6)}
-    .s121{transform:translate(319px,327px) scale(13.1);--to:translate(72px,189px) scale(39.0)}
-    .s122{transform:translate(304px,323px) scale(13.0);--to:translate(61px,182px) scale(38.0)}
-    .s123{transform:translate(293px,317px) scale(12.8);--to:translate(53px,174px) scale(35.5)}
-    .s124{transform:translate(285px,310px) scale(12.5);--to:translate(48px,165px) scale(32.1)}
-    .s125{transform:translate(281px,301px) scale(12.1);--to:translate(45px,155px) scale(28.3)}
-    .s126{transform:translate(280px,290px) scale(11.8);--to:translate(45px,145px) scale(24.9)}
-    .s127{transform:translate(282px,278px) scale(11.6);--to:translate(47px,133px) scale(22.3)}
-    .s128{transform:translate(288px,264px) scale(11.5);--to:translate(51px,122px) scale(21.4)}
-    .s129{transform:translate(0px,-83px) scale(54.6);--to:translate(0px,-367px) scale(39.7)}
-    .s130{transform:translate(5px,-60px) scale(56.7);--to:translate(7px,-294px) scale(41.8)}
-    .s131{transform:translate(8px,-38px) scale(62.1);--to:translate(12px,-222px) scale(47.2)}
-    .s132{transform:translate(9px,-16px) scale(69.5);--to:translate(13px,-149px) scale(54.7)}
-    .s133{transform:translate(8px,5px) scale(77.5);--to:translate(12px,-76px) scale(62.8)}
-    .s134{transform:translate(4px,27px) scale(84.9);--to:translate(8px,-4px) scale(70.3)}
-    .s135{transform:translate(-1px,49px) scale(90.3);--to:translate(2px,68px) scale(75.7)}
-    .s136{transform:translate(-8px,70px) scale(92.4);--to:translate(-8px,141px) scale(77.8)}
-    .s137{transform:translate(636px,-54px) scale(0.0);--to:translate(636px,-54px) scale(15.5)}
-    .s138{transform:translate(576px,-66px) scale(0.0);--to:translate(576px,-66px) scale(14.7)}
-    .s139{transform:translate(518px,-70px) scale(0.0);--to:translate(518px,-70px) scale(12.9)}
-    .s140{transform:translate(460px,-66px) scale(0.0);--to:translate(460px,-66px) scale(10.4)}
-    .s141{transform:translate(405px,-55px) scale(0.0);--to:translate(405px,-55px) scale(7.6)}
-    .s142{transform:translate(0px,-125px) scale(53.5);--to:translate(0px,-125px) scale(0.0)}
-    .s143{transform:translate(11px,-89px) scale(50.7);--to:translate(11px,-89px) scale(0.0)}
-    .s144{transform:translate(16px,-53px) scale(44.5);--to:translate(16px,-53px) scale(0.0)}
-    .s145{transform:translate(13px,-17px) scale(38.4);--to:translate(13px,-17px) scale(0.0)}
-    .s146{transform:translate(5px,19px) scale(35.6);--to:translate(5px,19px) scale(0.0)}
-    .s147{transform:translate(335px,-329px) scale(15.7);--to:translate(402px,-331px) scale(16.1)}
-    .s148{transform:translate(341px,-337px) scale(13.7);--to:translate(409px,-339px) scale(14.1)}
-    .s149{transform:translate(347px,-344px) scale(11.7);--to:translate(416px,-346px) scale(12.0)}
-    .s150{transform:translate(221px,-125px) scale(7.1);--to:translate(18px,-224px) scale(13.4)}
-    .s151{transform:translate(217px,-130px) scale(6.4);--to:translate(14px,-233px) scale(11.8)}
-    .s152{transform:translate(213px,-135px) scale(5.7);--to:translate(11px,-242px) scale(10.1)}
-    .c0{transform:translate(16px,294px) scale(90.2);--to:translate(38px,243px) scale(0.0)}
-    .c1{transform:translate(57px,238px) scale(87.4);--to:translate(71px,242px) scale(0.0)}
-    .c2{transform:translate(65px,170px) scale(84.6);--to:translate(61px,212px) scale(0.0)}
-    .c3{transform:translate(208px,80px) scale(48.0);--to:translate(107px,29px) scale(48.0)}
-    .c4{transform:translate(236px,57px) scale(47.7);--to:translate(146px,28px) scale(47.7)}
-    .c5{transform:translate(260px,30px) scale(47.1);--to:translate(179px,14px) scale(47.1)}
-    .c6{transform:translate(281px,-1px) scale(46.7);--to:translate(206px,-15px) scale(46.7)}
+    @keyframes orbit {
+      16.67% { transform: var(--p1); }
+      33.33% { transform: var(--p2); }
+      50% { transform: var(--p3); }
+      66.67% { transform: var(--p4); }
+      83.33% { transform: var(--p5); }
+    }
+    .d0{transform:translate(235px,-173px) scale(86.4);--p1:translate(28px,-131px) scale(140.5);--p2:translate(194px,-219px) scale(126.8);--p3:translate(29px,-85px) scale(120.9);--p4:translate(204px,-214px) scale(93.9);--p5:translate(99px,-293px) scale(54.9)}
+    .d1{transform:translate(251px,-148px) scale(81.9);--p1:translate(51px,-107px) scale(134.9);--p2:translate(204px,-196px) scale(124.1);--p3:translate(37px,-81px) scale(116.7);--p4:translate(230px,-203px) scale(89.8);--p5:translate(161px,-244px) scale(53.0)}
+    .d2{transform:translate(265px,-122px) scale(71.1);--p1:translate(76px,-85px) scale(121.6);--p2:translate(215px,-173px) scale(117.5);--p3:translate(44px,-77px) scale(106.7);--p4:translate(256px,-193px) scale(79.8);--p5:translate(211px,-187px) scale(48.4)}
+    .d3{transform:translate(279px,-96px) scale(58.3);--p1:translate(103px,-66px) scale(105.8);--p2:translate(225px,-149px) scale(109.7);--p3:translate(52px,-74px) scale(94.8);--p4:translate(283px,-186px) scale(67.9);--p5:translate(250px,-124px) scale(43.1)}
+    .d4{transform:translate(291px,-69px) scale(47.6);--p1:translate(131px,-49px) scale(92.5);--p2:translate(237px,-126px) scale(103.1);--p3:translate(61px,-71px) scale(84.8);--p4:translate(311px,-181px) scale(58.0);--p5:translate(277px,-53px) scale(38.5)}
+    .d5{transform:translate(302px,-41px) scale(43.1);--p1:translate(161px,-34px) scale(86.9);--p2:translate(248px,-103px) scale(100.4);--p3:translate(69px,-69px) scale(80.6);--p4:translate(339px,-178px) scale(53.8);--p5:translate(293px,25px) scale(36.6)}
+    .d6{transform:translate(277px,73px) scale(34.4);--p1:translate(126px,26px) scale(69.5);--p2:translate(218px,-67px) scale(75.8);--p3:translate(74px,-31px) scale(50.7);--p4:translate(252px,-147px) scale(51.6);--p5:translate(238px,13px) scale(31.4)}
+    .d7{transform:translate(274px,89px) scale(36.3);--p1:translate(144px,49px) scale(71.0);--p2:translate(219px,-42px) scale(75.9);--p3:translate(77px,-24px) scale(55.9);--p4:translate(284px,-101px) scale(49.9);--p5:translate(239px,55px) scale(31.5)}
+    .d8{transform:translate(272px,106px) scale(39.9);--p1:translate(161px,74px) scale(73.9);--p2:translate(218px,-17px) scale(76.1);--p3:translate(78px,-16px) scale(65.6);--p4:translate(305px,-50px) scale(46.7);--p5:translate(242px,96px) scale(31.7)}
+    .d9{transform:translate(270px,122px) scale(41.9);--p1:translate(175px,100px) scale(75.4);--p2:translate(215px,8px) scale(76.2);--p3:translate(78px,-8px) scale(70.9);--p4:translate(312px,6px) scale(45.0);--p5:translate(249px,137px) scale(31.8)}
+    .d10{transform:translate(285px,72px) scale(22.2);--p1:translate(208px,32px) scale(24.9);--p2:translate(209px,-19px) scale(45.2);--p3:translate(78px,-31px) scale(48.4);--p4:translate(288px,-59px) scale(30.7);--p5:translate(248px,102px) scale(18.4)}
+    .d11{transform:translate(286px,80px) scale(22.4);--p1:translate(210px,36px) scale(27.8);--p2:translate(207px,-4px) scale(48.4);--p3:translate(79px,-24px) scale(48.7);--p4:translate(312px,-23px) scale(36.9);--p5:translate(254px,113px) scale(21.0)}
+    .d12{transform:translate(284px,88px) scale(22.7);--p1:translate(212px,40px) scale(33.3);--p2:translate(201px,9px) scale(54.4);--p3:translate(77px,-18px) scale(49.4);--p4:translate(309px,9px) scale(48.3);--p5:translate(254px,124px) scale(26.0)}
+    .d13{transform:translate(279px,95px) scale(22.9);--p1:translate(213px,44px) scale(36.3);--p2:translate(192px,21px) scale(57.6);--p3:translate(73px,-13px) scale(49.7);--p4:translate(278px,39px) scale(54.5);--p5:translate(250px,135px) scale(28.7)}
+    .d14{transform:translate(246px,127px) scale(46.5);--p1:translate(186px,47px) scale(113.4);--p2:translate(195px,36px) scale(121.2);--p3:translate(59px,18px) scale(86.8);--p4:translate(318px,74px) scale(112.1);--p5:translate(225px,142px) scale(41.7)}
+    .d15{transform:translate(249px,133px) scale(43.8);--p1:translate(195px,78px) scale(106.3);--p2:translate(179px,70px) scale(113.6);--p3:translate(54px,25px) scale(80.3);--p4:translate(265px,162px) scale(105.3);--p5:translate(237px,156px) scale(39.8)}
+    .d16{transform:translate(252px,140px) scale(37.8);--p1:translate(200px,108px) scale(90.4);--p2:translate(160px,100px) scale(96.9);--p3:translate(49px,31px) scale(66.1);--p4:translate(196px,212px) scale(90.4);--p5:translate(250px,167px) scale(35.4)}
+    .d17{transform:translate(255px,146px) scale(31.8);--p1:translate(201px,139px) scale(74.6);--p2:translate(136px,128px) scale(80.2);--p3:translate(43px,36px) scale(51.8);--p4:translate(112px,226px) scale(75.5);--p5:translate(265px,176px) scale(31.0)}
+    .d18{transform:translate(257px,152px) scale(29.0);--p1:translate(198px,170px) scale(67.4);--p2:translate(107px,152px) scale(72.6);--p3:translate(37px,42px) scale(45.4);--p4:translate(13px,203px) scale(68.7);--p5:translate(282px,182px) scale(29.1)}
+    .d19{transform:translate(386px,-197px) scale(88.4);--p1:translate(70px,-98px) scale(116.7);--p2:translate(217px,-240px) scale(77.0);--p3:translate(60px,-127px) scale(30.1);--p4:translate(224px,-209px) scale(65.7);--p5:translate(156px,-248px) scale(33.6)}
+    .d20{transform:translate(389px,-197px) scale(90.9);--p1:translate(87px,-83px) scale(115.0);--p2:translate(235px,-268px) scale(79.1);--p3:translate(74px,-159px) scale(30.3);--p4:translate(224px,-234px) scale(63.1);--p5:translate(182px,-267px) scale(38.2)}
+    .d21{transform:translate(392px,-198px) scale(96.4);--p1:translate(105px,-69px) scale(111.2);--p2:translate(257px,-290px) scale(83.8);--p3:translate(89px,-190px) scale(30.7);--p4:translate(232px,-255px) scale(57.4);--p5:translate(208px,-284px) scale(48.2)}
+    .d22{transform:translate(396px,-199px) scale(101.9);--p1:translate(124px,-56px) scale(107.4);--p2:translate(284px,-306px) scale(88.6);--p3:translate(105px,-221px) scale(31.0);--p4:translate(247px,-272px) scale(51.8);--p5:translate(237px,-297px) scale(58.3)}
+    .d23{transform:translate(399px,-201px) scale(104.4);--p1:translate(143px,-43px) scale(105.6);--p2:translate(316px,-315px) scale(90.7);--p3:translate(124px,-251px) scale(31.2);--p4:translate(269px,-284px) scale(49.2);--p5:translate(266px,-308px) scale(62.8)}
+    .d24{transform:translate(418px,72px) scale(40.3);--p1:translate(129px,-36px) scale(48.4);--p2:translate(235px,-134px) scale(49.5);--p3:translate(67px,-96px) scale(16.6);--p4:translate(305px,-182px) scale(30.8);--p5:translate(268px,-80px) scale(12.1)}
+    .d25{transform:translate(420px,75px) scale(40.7);--p1:translate(126px,-2px) scale(47.3);--p2:translate(248px,-143px) scale(49.4);--p3:translate(103px,-145px) scale(16.3);--p4:translate(317px,-169px) scale(29.6);--p5:translate(293px,-33px) scale(12.9)}
+    .d26{transform:translate(422px,78px) scale(41.7);--p1:translate(129px,30px) scale(44.8);--p2:translate(259px,-153px) scale(49.3);--p3:translate(133px,-196px) scale(15.4);--p4:translate(330px,-162px) scale(26.9);--p5:translate(324px,4px) scale(14.7)}
+    .d27{transform:translate(424px,80px) scale(43.0);--p1:translate(138px,60px) scale(41.8);--p2:translate(267px,-166px) scale(49.1);--p3:translate(157px,-250px) scale(14.3);--p4:translate(344px,-159px) scale(23.6);--p5:translate(362px,32px) scale(16.8)}
+    .d28{transform:translate(426px,83px) scale(44.0);--p1:translate(153px,89px) scale(39.2);--p2:translate(273px,-179px) scale(49.0);--p3:translate(176px,-307px) scale(13.4);--p4:translate(358px,-162px) scale(20.8);--p5:translate(407px,49px) scale(18.6)}
+    .d29{transform:translate(429px,85px) scale(44.4);--p1:translate(174px,116px) scale(38.2);--p2:translate(276px,-195px) scale(48.9);--p3:translate(188px,-367px) scale(13.1);--p4:translate(374px,-170px) scale(19.7);--p5:translate(460px,57px) scale(19.3)}
+    .d30{transform:translate(296px,114px) scale(11.8);--p1:translate(142px,46px) scale(29.4);--p2:translate(219px,-49px) scale(15.1);--p3:translate(76px,-25px) scale(12.1);--p4:translate(283px,-103px) scale(33.3);--p5:translate(239px,52px) scale(7.9)}
+    .d31{transform:translate(310px,125px) scale(11.9);--p1:translate(157px,60px) scale(28.9);--p2:translate(240px,-67px) scale(15.5);--p3:translate(96px,-61px) scale(11.9);--p4:translate(293px,-110px) scale(32.1);--p5:translate(259px,62px) scale(8.5)}
+    .d32{transform:translate(323px,138px) scale(12.1);--p1:translate(171px,74px) scale(27.7);--p2:translate(262px,-83px) scale(16.3);--p3:translate(120px,-93px) scale(11.6);--p4:translate(303px,-116px) scale(29.1);--p5:translate(281px,69px) scale(9.9)}
+    .d33{transform:translate(334px,151px) scale(12.3);--p1:translate(184px,90px) scale(26.2);--p2:translate(285px,-97px) scale(17.4);--p3:translate(149px,-119px) scale(11.3);--p4:translate(313px,-121px) scale(25.6);--p5:translate(303px,75px) scale(11.7)}
+    .d34{transform:translate(344px,166px) scale(12.5);--p1:translate(195px,107px) scale(25.0);--p2:translate(309px,-110px) scale(18.2);--p3:translate(182px,-139px) scale(11.0);--p4:translate(324px,-126px) scale(22.7);--p5:translate(325px,79px) scale(13.1)}
+    .d35{transform:translate(353px,181px) scale(12.6);--p1:translate(205px,125px) scale(24.5);--p2:translate(335px,-120px) scale(18.6);--p3:translate(221px,-155px) scale(10.9);--p4:translate(335px,-131px) scale(21.5);--p5:translate(348px,81px) scale(13.7)}
+    .d36{transform:translate(278px,148px) scale(13.6);--p1:translate(167px,84px) scale(31.4);--p2:translate(217px,-5px) scale(25.9);--p3:translate(78px,-15px) scale(10.9);--p4:translate(307px,-40px) scale(48.5);--p5:translate(245px,112px) scale(9.2)}
+    .d37{transform:translate(262px,189px) scale(13.3);--p1:translate(156px,123px) scale(30.1);--p2:translate(242px,-22px) scale(25.1);--p3:translate(164px,-41px) scale(10.4);--p4:translate(298px,-21px) scale(45.7);--p5:translate(216px,166px) scale(9.3)}
+    .d38{transform:translate(257px,227px) scale(12.4);--p1:translate(155px,158px) scale(27.2);--p2:translate(259px,-43px) scale(23.2);--p3:translate(238px,-81px) scale(9.4);--p4:translate(297px,-5px) scale(38.9);--p5:translate(205px,217px) scale(9.6)}
+    .d39{transform:translate(265px,262px) scale(11.4);--p1:translate(164px,191px) scale(23.7);--p2:translate(268px,-67px) scale(21.0);--p3:translate(301px,-134px) scale(8.1);--p4:translate(302px,7px) scale(30.8);--p5:translate(213px,265px) scale(9.9)}
+    .d40{transform:translate(283px,296px) scale(10.6);--p1:translate(183px,221px) scale(20.7);--p2:translate(269px,-94px) scale(19.1);--p3:translate(352px,-200px) scale(7.1);--p4:translate(315px,16px) scale(24.0);--p5:translate(238px,311px) scale(10.1)}
+    .d41{transform:translate(314px,327px) scale(10.2);--p1:translate(212px,249px) scale(19.5);--p2:translate(263px,-123px) scale(18.3);--p3:translate(391px,-281px) scale(6.6);--p4:translate(335px,22px) scale(21.2);--p5:translate(281px,354px) scale(10.2)}
+    .d42{transform:translate(365px,180px) scale(20.2);--p1:translate(210px,36px) scale(14.1);--p2:translate(208px,-5px) scale(20.1);--p3:translate(79px,-25px) scale(11.8);--p4:translate(312px,-24px) scale(38.0);--p5:translate(254px,113px) scale(0.0)}
+    .d43{transform:translate(368px,184px) scale(20.6);--p1:translate(198px,55px) scale(13.8);--p2:translate(242px,10px) scale(20.3);--p3:translate(130px,14px) scale(11.7);--p4:translate(325px,-1px) scale(37.0);--p5:translate(251px,145px) scale(5.6)}
+    .d44{transform:translate(371px,189px) scale(21.6);--p1:translate(192px,74px) scale(13.1);--p2:translate(276px,16px) scale(20.7);--p3:translate(182px,35px) scale(11.5);--p4:translate(337px,10px) scale(34.4);--p5:translate(256px,173px) scale(6.2)}
+    .d45{transform:translate(374px,193px) scale(22.8);--p1:translate(192px,93px) scale(12.3);--p2:translate(307px,11px) scale(21.2);--p3:translate(235px,39px) scale(11.2);--p4:translate(349px,9px) scale(31.3);--p5:translate(269px,197px) scale(6.9)}
+    .d46{transform:translate(377px,196px) scale(23.8);--p1:translate(198px,112px) scale(11.6);--p2:translate(338px,-3px) scale(21.6);--p3:translate(289px,25px) scale(11.0);--p4:translate(360px,-2px) scale(28.7);--p5:translate(290px,217px) scale(7.5)}
+    .d47{transform:translate(381px,200px) scale(24.3);--p1:translate(210px,131px) scale(11.3);--p2:translate(367px,-28px) scale(21.8);--p3:translate(345px,-5px) scale(10.9);--p4:translate(372px,-25px) scale(27.6);--p5:translate(319px,232px) scale(7.7)}
+    .d48{transform:translate(312px,150px) scale(10.7);--p1:translate(212px,42px) scale(9.2);--p2:translate(197px,16px) scale(13.4);--p3:translate(76px,-15px) scale(7.1);--p4:translate(299px,22px) scale(29.8);--p5:translate(252px,131px) scale(0.0)}
+    .d49{transform:translate(314px,156px) scale(10.7);--p1:translate(212px,59px) scale(8.9);--p2:translate(212px,18px) scale(13.3);--p3:translate(112px,13px) scale(7.0);--p4:translate(293px,19px) scale(28.6);--p5:translate(240px,151px) scale(0.0)}
+    .d50{transform:translate(317px,163px) scale(10.7);--p1:translate(212px,77px) scale(8.3);--p2:translate(227px,19px) scale(13.2);--p3:translate(149px,38px) scale(6.8);--p4:translate(288px,18px) scale(26.0);--p5:translate(232px,172px) scale(0.0)}
+    .d51{transform:translate(320px,169px) scale(10.7);--p1:translate(212px,94px) scale(7.5);--p2:translate(242px,18px) scale(13.1);--p3:translate(188px,60px) scale(6.4);--p4:translate(284px,20px) scale(22.8);--p5:translate(229px,193px) scale(0.0)}
+    .d52{transform:translate(324px,175px) scale(10.8);--p1:translate(212px,111px) scale(6.8);--p2:translate(257px,17px) scale(13.0);--p3:translate(229px,78px) scale(6.2);--p4:translate(282px,24px) scale(20.2);--p5:translate(230px,215px) scale(0.0)}
+    .d53{transform:translate(328px,180px) scale(10.8);--p1:translate(211px,128px) scale(6.5);--p2:translate(272px,15px) scale(12.9);--p3:translate(272px,92px) scale(6.1);--p4:translate(281px,31px) scale(19.1);--p5:translate(235px,238px) scale(0.0)}
+    .d54{transform:translate(334px,104px) scale(9.6);--p1:translate(195px,80px) scale(32.2);--p2:translate(185px,58px) scale(30.4);--p3:translate(56px,22px) scale(10.9);--p4:translate(267px,160px) scale(56.7);--p5:translate(236px,155px) scale(8.8)}
+    .d55{transform:translate(350px,103px) scale(9.5);--p1:translate(221px,98px) scale(30.6);--p2:translate(232px,61px) scale(30.1);--p3:translate(105px,52px) scale(10.6);--p4:translate(290px,159px) scale(53.6);--p5:translate(249px,140px) scale(8.8)}
+    .d56{transform:translate(366px,100px) scale(9.3);--p1:translate(248px,112px) scale(26.8);--p2:translate(278px,61px) scale(29.4);--p3:translate(155px,81px) scale(9.7);--p4:translate(314px,158px) scale(46.1);--p5:translate(260px,124px) scale(9.0)}
+    .d57{transform:translate(381px,95px) scale(9.0);--p1:translate(276px,122px) scale(22.2);--p2:translate(325px,59px) scale(28.5);--p3:translate(204px,109px) scale(8.7);--p4:translate(337px,158px) scale(37.2);--p5:translate(270px,107px) scale(9.2)}
+    .d58{transform:translate(395px,88px) scale(8.7);--p1:translate(306px,128px) scale(18.4);--p2:translate(371px,55px) scale(27.8);--p3:translate(254px,137px) scale(7.9);--p4:translate(361px,158px) scale(29.8);--p5:translate(279px,89px) scale(9.3)}
+    .d59{transform:translate(408px,79px) scale(8.6);--p1:translate(337px,131px) scale(16.7);--p2:translate(418px,50px) scale(27.5);--p3:translate(305px,165px) scale(7.5);--p4:translate(384px,159px) scale(26.7);--p5:translate(286px,70px) scale(9.4)}
+    .d60{transform:translate(384px,203px) scale(30.7);--p1:translate(203px,150px) scale(68.5);--p2:translate(120px,137px) scale(69.9);--p3:translate(42px,38px) scale(16.1);--p4:translate(93px,223px) scale(83.0);--p5:translate(265px,176px) scale(9.4)}
+    .d61{transform:translate(387px,205px) scale(30.9);--p1:translate(196px,174px) scale(65.3);--p2:translate(94px,142px) scale(69.0);--p3:translate(65px,79px) scale(15.5);--p4:translate(88px,208px) scale(78.3);--p5:translate(274px,226px) scale(9.7)}
+    .d62{transform:translate(390px,207px) scale(31.4);--p1:translate(196px,197px) scale(57.6);--p2:translate(70px,150px) scale(66.7);--p3:translate(94px,116px) scale(14.0);--p4:translate(81px,194px) scale(67.0);--p5:translate(293px,264px) scale(10.5)}
+    .d63{transform:translate(393px,208px) scale(31.9);--p1:translate(201px,219px) scale(48.3);--p2:translate(49px,163px) scale(63.9);--p3:translate(127px,147px) scale(12.2);--p4:translate(71px,183px) scale(53.6);--p5:translate(323px,291px) scale(11.3)}
+    .d64{transform:translate(396px,209px) scale(32.4);--p1:translate(212px,239px) scale(40.6);--p2:translate(31px,180px) scale(61.6);--p3:translate(165px,172px) scale(10.8);--p4:translate(58px,175px) scale(42.4);--p5:translate(363px,307px) scale(12.0)}
+    .d65{transform:translate(399px,210px) scale(32.6);--p1:translate(230px,257px) scale(37.3);--p2:translate(15px,201px) scale(60.7);--p3:translate(208px,192px) scale(10.1);--p4:translate(42px,168px) scale(37.7);--p5:translate(414px,310px) scale(12.3)}
+    .d66{transform:translate(468px,-106px) scale(44.3);--p1:translate(121px,-40px) scale(52.5);--p2:translate(284px,-313px) scale(39.5);--p3:translate(110px,-225px) scale(18.5);--p4:translate(250px,-273px) scale(32.6);--p5:translate(240px,-301px) scale(16.0)}
+    .d67{transform:translate(471px,-101px) scale(45.1);--p1:translate(121px,-18px) scale(52.1);--p2:translate(310px,-306px) scale(40.9);--p3:translate(126px,-229px) scale(18.3);--p4:translate(267px,-282px) scale(31.8);--p5:translate(263px,-290px) scale(17.2)}
+    .d68{transform:translate(474px,-95px) scale(47.2);--p1:translate(120px,3px) scale(51.2);--p2:translate(336px,-296px) scale(44.2);--p3:translate(141px,-229px) scale(17.9);--p4:translate(284px,-286px) scale(30.1);--p5:translate(283px,-274px) scale(20.0)}
+    .d69{transform:translate(477px,-90px) scale(49.6);--p1:translate(118px,24px) scale(50.1);--p2:translate(360px,-284px) scale(48.2);--p3:translate(155px,-225px) scale(17.4);--p4:translate(300px,-284px) scale(28.0);--p5:translate(299px,-256px) scale(23.5)}
+    .d70{transform:translate(479px,-84px) scale(51.6);--p1:translate(115px,45px) scale(49.2);--p2:translate(384px,-270px) scale(51.5);--p3:translate(168px,-218px) scale(17.0);--p4:translate(315px,-278px) scale(26.2);--p5:translate(311px,-234px) scale(26.3)}
+    .d71{transform:translate(481px,-78px) scale(52.5);--p1:translate(111px,66px) scale(48.9);--p2:translate(406px,-255px) scale(53.0);--p3:translate(180px,-207px) scale(16.8);--p4:translate(331px,-266px) scale(25.4);--p5:translate(319px,-209px) scale(27.5)}
+    .d72{transform:translate(427px,81px) scale(13.0);--p1:translate(147px,79px) scale(24.1);--p2:translate(271px,-174px) scale(22.2);--p3:translate(169px,-284px) scale(12.0);--p4:translate(346px,-160px) scale(15.2);--p5:translate(369px,35px) scale(7.1)}
+    .d73{transform:translate(445px,98px) scale(12.8);--p1:translate(159px,97px) scale(23.4);--p2:translate(272px,-183px) scale(22.2);--p3:translate(164px,-299px) scale(11.8);--p4:translate(365px,-154px) scale(14.8);--p5:translate(397px,56px) scale(7.4)}
+    .d74{transform:translate(463px,108px) scale(12.5);--p1:translate(174px,110px) scale(21.8);--p2:translate(271px,-191px) scale(22.1);--p3:translate(158px,-314px) scale(11.5);--p4:translate(379px,-154px) scale(13.7);--p5:translate(425px,68px) scale(8.3)}
+    .d75{transform:translate(483px,111px) scale(12.2);--p1:translate(190px,118px) scale(19.8);--p2:translate(268px,-199px) scale(22.1);--p3:translate(149px,-327px) scale(11.2);--p4:translate(389px,-161px) scale(12.5);--p5:translate(453px,69px) scale(9.4)}
+    .d76{transform:translate(503px,107px) scale(11.9);--p1:translate(209px,123px) scale(18.1);--p2:translate(263px,-205px) scale(22.1);--p3:translate(139px,-339px) scale(10.8);--p4:translate(395px,-174px) scale(11.4);--p5:translate(483px,62px) scale(10.2)}
+    .d77{transform:translate(524px,95px) scale(11.8);--p1:translate(230px,123px) scale(17.4);--p2:translate(257px,-212px) scale(22.1);--p3:translate(127px,-350px) scale(10.7);--p4:translate(397px,-193px) scale(11.0);--p5:translate(513px,45px) scale(10.6)}
+    .d78{transform:translate(425px,143px) scale(8.0);--p1:translate(186px,93px) scale(12.2);--p2:translate(281px,-95px) scale(8.5);--p3:translate(149px,-119px) scale(6.8);--p4:translate(314px,-122px) scale(11.5);--p5:translate(298px,74px) scale(0.0)}
+    .d79{transform:translate(439px,142px) scale(8.0);--p1:translate(204px,90px) scale(11.9);--p2:translate(285px,-123px) scale(8.5);--p3:translate(145px,-143px) scale(6.8);--p4:translate(326px,-140px) scale(11.1);--p5:translate(328px,49px) scale(0.0)}
+    .d80{transform:translate(453px,141px) scale(8.2);--p1:translate(222px,88px) scale(11.1);--p2:translate(288px,-150px) scale(8.6);--p3:translate(142px,-167px) scale(6.6);--p4:translate(335px,-160px) scale(10.3);--p5:translate(357px,24px) scale(0.0)}
+    .d81{transform:translate(467px,139px) scale(8.3);--p1:translate(240px,86px) scale(10.1);--p2:translate(291px,-177px) scale(8.7);--p3:translate(140px,-191px) scale(6.4);--p4:translate(339px,-180px) scale(9.2);--p5:translate(386px,-2px) scale(0.0)}
+    .d82{transform:translate(481px,136px) scale(8.4);--p1:translate(258px,84px) scale(9.3);--p2:translate(294px,-205px) scale(8.8);--p3:translate(139px,-215px) scale(6.2);--p4:translate(339px,-201px) scale(8.4);--p5:translate(414px,-28px) scale(0.0)}
+    .d83{transform:translate(494px,132px) scale(8.5);--p1:translate(277px,83px) scale(9.0);--p2:translate(298px,-232px) scale(8.8);--p3:translate(138px,-239px) scale(6.2);--p4:translate(336px,-223px) scale(8.0);--p5:translate(442px,-55px) scale(0.0)}
+    .d84{transform:translate(329px,306px) scale(19.3);--p1:translate(196px,235px) scale(26.5);--p2:translate(269px,-98px) scale(19.0);--p3:translate(359px,-213px) scale(15.1);--p4:translate(325px,19px) scale(19.5);--p5:translate(253px,333px) scale(7.6)}
+    .d85{transform:translate(334px,307px) scale(19.1);--p1:translate(207px,237px) scale(25.3);--p2:translate(267px,-105px) scale(18.7);--p3:translate(361px,-223px) scale(14.7);--p4:translate(331px,22px) scale(18.5);--p5:translate(268px,336px) scale(7.7)}
+    .d86{transform:translate(339px,308px) scale(18.7);--p1:translate(217px,239px) scale(22.4);--p2:translate(265px,-111px) scale(17.9);--p3:translate(361px,-232px) scale(13.5);--p4:translate(337px,23px) scale(16.2);--p5:translate(282px,339px) scale(7.9)}
+    .d87{transform:translate(344px,308px) scale(18.2);--p1:translate(228px,239px) scale(19.0);--p2:translate(261px,-116px) scale(16.9);--p3:translate(361px,-242px) scale(12.1);--p4:translate(343px,24px) scale(13.3);--p5:translate(297px,344px) scale(8.2)}
+    .d88{transform:translate(349px,307px) scale(17.7);--p1:translate(239px,238px) scale(16.2);--p2:translate(256px,-120px) scale(16.2);--p3:translate(359px,-251px) scale(10.9);--p4:translate(350px,24px) scale(10.9);--p5:translate(311px,349px) scale(8.4)}
+    .d89{transform:translate(354px,307px) scale(17.6);--p1:translate(249px,235px) scale(15.0);--p2:translate(250px,-124px) scale(15.8);--p3:translate(356px,-261px) scale(10.4);--p4:translate(356px,24px) scale(9.9);--p5:translate(324px,354px) scale(8.5)}
+    .d90{transform:translate(398px,188px) scale(7.4);--p1:translate(191px,90px) scale(9.3);--p2:translate(314px,9px) scale(13.8);--p3:translate(238px,38px) scale(9.1);--p4:translate(348px,9px) scale(14.8);--p5:translate(269px,197px) scale(0.0)}
+    .d91{transform:translate(409px,176px) scale(7.4);--p1:translate(205px,90px) scale(9.0);--p2:translate(314px,-16px) scale(13.7);--p3:translate(245px,10px) scale(8.9);--p4:translate(350px,-15px) scale(14.2);--p5:translate(292px,189px) scale(0.0)}
+    .d92{transform:translate(421px,168px) scale(7.3);--p1:translate(218px,92px) scale(8.3);--p2:translate(319px,-39px) scale(13.4);--p3:translate(256px,-12px) scale(8.3);--p4:translate(357px,-35px) scale(12.8);--p5:translate(314px,186px) scale(0.0)}
+    .d93{transform:translate(434px,166px) scale(7.1);--p1:translate(229px,97px) scale(7.5);--p2:translate(329px,-60px) scale(13.0);--p3:translate(273px,-29px) scale(7.6);--p4:translate(370px,-51px) scale(11.1);--p5:translate(335px,189px) scale(0.0)}
+    .d94{transform:translate(447px,169px) scale(7.0);--p1:translate(240px,104px) scale(6.8);--p2:translate(344px,-77px) scale(12.7);--p3:translate(296px,-40px) scale(7.0);--p4:translate(388px,-62px) scale(9.7);--p5:translate(355px,198px) scale(0.0)}
+    .d95{transform:translate(462px,177px) scale(7.0);--p1:translate(249px,115px) scale(6.5);--p2:translate(364px,-93px) scale(12.5);--p3:translate(323px,-46px) scale(6.7);--p4:translate(411px,-69px) scale(9.1);--p5:translate(375px,213px) scale(0.0)}
+    .d96{transform:translate(380px,183px) scale(7.2);--p1:translate(212px,114px) scale(0.0);--p2:translate(262px,17px) scale(7.9);--p3:translate(247px,84px) scale(5.8);--p4:translate(281px,30px) scale(11.3);--p5:translate(233px,231px) scale(0.0)}
+    .d97{transform:translate(384px,182px) scale(7.3);--p1:translate(222px,117px) scale(0.0);--p2:translate(266px,10px) scale(8.1);--p3:translate(252px,64px) scale(5.8);--p4:translate(287px,33px) scale(11.1);--p5:translate(253px,236px) scale(0.0)}
+    .d98{transform:translate(389px,182px) scale(7.5);--p1:translate(231px,122px) scale(0.0);--p2:translate(271px,3px) scale(8.7);--p3:translate(261px,51px) scale(5.9);--p4:translate(290px,36px) scale(10.6);--p5:translate(269px,245px) scale(0.0)}
+    .d99{transform:translate(394px,183px) scale(7.9);--p1:translate(239px,129px) scale(0.0);--p2:translate(276px,-2px) scale(9.4);--p3:translate(273px,43px) scale(5.9);--p4:translate(290px,39px) scale(10.0);--p5:translate(281px,257px) scale(0.0)}
+    .d100{transform:translate(398px,184px) scale(8.1);--p1:translate(246px,137px) scale(0.0);--p2:translate(282px,-8px) scale(10.0);--p3:translate(289px,42px) scale(6.0);--p4:translate(287px,42px) scale(9.6);--p5:translate(289px,274px) scale(0.0)}
+    .d101{transform:translate(403px,186px) scale(8.2);--p1:translate(251px,147px) scale(0.0);--p2:translate(288px,-13px) scale(10.3);--p3:translate(309px,46px) scale(6.0);--p4:translate(280px,44px) scale(9.4);--p5:translate(294px,294px) scale(0.0)}
+    .d102{transform:translate(392px,95px) scale(7.0);--p1:translate(293px,126px) scale(23.8);--p2:translate(343px,58px) scale(13.4);--p3:translate(230px,124px) scale(10.3);--p4:translate(349px,158px) scale(25.3);--p5:translate(274px,100px) scale(0.0)}
+    .d103{transform:translate(395px,106px) scale(7.1);--p1:translate(292px,134px) scale(23.4);--p2:translate(344px,68px) scale(14.1);--p3:translate(231px,131px) scale(10.3);--p4:translate(352px,167px) scale(24.8);--p5:translate(279px,102px) scale(0.0)}
+    .d104{transform:translate(400px,115px) scale(7.3);--p1:translate(292px,143px) scale(22.6);--p2:translate(346px,78px) scale(15.7);--p3:translate(231px,138px) scale(10.3);--p4:translate(355px,176px) scale(23.5);--p5:translate(284px,104px) scale(0.0)}
+    .d105{transform:translate(406px,123px) scale(7.4);--p1:translate(292px,151px) scale(21.7);--p2:translate(348px,88px) scale(17.7);--p3:translate(230px,146px) scale(10.4);--p4:translate(358px,184px) scale(22.0);--p5:translate(289px,105px) scale(6.0)}
+    .d106{transform:translate(415px,130px) scale(7.6);--p1:translate(294px,159px) scale(20.9);--p2:translate(350px,98px) scale(19.3);--p3:translate(228px,153px) scale(10.4);--p4:translate(361px,193px) scale(20.7);--p5:translate(294px,105px) scale(6.6)}
+    .d107{transform:translate(425px,136px) scale(7.6);--p1:translate(296px,167px) scale(20.5);--p2:translate(352px,108px) scale(20.0);--p3:translate(225px,160px) scale(10.4);--p4:translate(364px,201px) scale(20.2);--p5:translate(299px,105px) scale(6.9)}
+    .d108{transform:translate(401px,281px) scale(15.1);--p1:translate(213px,240px) scale(34.9);--p2:translate(24px,188px) scale(38.8);--p3:translate(173px,178px) scale(11.0);--p4:translate(51px,171px) scale(22.6);--p5:translate(363px,307px) scale(0.0)}
+    .d109{transform:translate(399px,288px) scale(15.2);--p1:translate(194px,243px) scale(33.8);--p2:translate(44px,181px) scale(39.2);--p3:translate(157px,186px) scale(11.0);--p4:translate(70px,171px) scale(22.0);--p5:translate(330px,309px) scale(0.0)}
+    .d110{transform:translate(398px,294px) scale(15.5);--p1:translate(178px,250px) scale(30.9);--p2:translate(59px,171px) scale(40.2);--p3:translate(145px,196px) scale(10.8);--p4:translate(83px,166px) scale(20.7);--p5:translate(307px,319px) scale(5.7)}
+    .d111{transform:translate(398px,301px) scale(15.8);--p1:translate(166px,261px) scale(27.6);--p2:translate(69px,157px) scale(41.4);--p3:translate(139px,209px) scale(10.6);--p4:translate(88px,157px) scale(19.1);--p5:translate(293px,336px) scale(6.2)}
+    .d112{transform:translate(400px,308px) scale(16.1);--p1:translate(157px,276px) scale(24.7);--p2:translate(73px,140px) scale(42.4);--p3:translate(139px,224px) scale(10.5);--p4:translate(87px,144px) scale(17.7);--p5:translate(288px,361px) scale(6.6)}
+    .d113{transform:translate(403px,315px) scale(16.2);--p1:translate(151px,295px) scale(23.6);--p2:translate(73px,119px) scale(42.8);--p3:translate(143px,241px) scale(10.4);--p4:translate(80px,126px) scale(17.2);--p5:translate(292px,393px) scale(6.8)}
+    .d114{transform:translate(0px,-75px) scale(24.9);--p1:translate(0px,-23px) scale(9.7);--p2:translate(0px,-292px) scale(83.2);--p3:translate(0px,-83px) scale(41.7);--p4:translate(0px,-38px) scale(81.7);--p5:translate(0px,-60px) scale(0.0)}
+    .d115{transform:translate(-11px,-52px) scale(24.3);--p1:translate(-9px,-4px) scale(9.6);--p2:translate(-7px,-220px) scale(82.4);--p3:translate(-6px,-69px) scale(40.6);--p4:translate(-12px,-11px) scale(79.6);--p5:translate(-13px,-30px) scale(0.0)}
+    .d116{transform:translate(-17px,-29px) scale(23.0);--p1:translate(-14px,15px) scale(9.1);--p2:translate(-11px,-149px) scale(80.4);--p3:translate(-9px,-55px) scale(38.2);--p4:translate(-18px,17px) scale(74.5);--p5:translate(-20px,1px) scale(0.0)}
+    .d117{transform:translate(-17px,-6px) scale(21.4);--p1:translate(-15px,35px) scale(8.6);--p2:translate(-12px,-78px) scale(78.0);--p3:translate(-10px,-40px) scale(35.3);--p4:translate(-19px,45px) scale(68.5);--p5:translate(-21px,31px) scale(0.0)}
+    .d118{transform:translate(-13px,18px) scale(20.1);--p1:translate(-11px,54px) scale(8.2);--p2:translate(-9px,-6px) scale(76.0);--p3:translate(-8px,-26px) scale(32.9);--p4:translate(-14px,74px) scale(63.5);--p5:translate(-16px,62px) scale(0.0)}
+    .d119{transform:translate(-4px,41px) scale(19.6);--p1:translate(-4px,74px) scale(8.0);--p2:translate(-4px,65px) scale(75.2);--p3:translate(-4px,-11px) scale(31.9);--p4:translate(-4px,102px) scale(61.3);--p5:translate(-4px,93px) scale(0.0)}
+    .d120{transform:translate(636px,-16px) scale(0.0);--p1:translate(636px,162px) scale(59.2);--p2:translate(636px,-58px) scale(0.0);--p3:translate(636px,37px) scale(0.0);--p4:translate(636px,45px) scale(0.0);--p5:translate(636px,14px) scale(0.0)}
+    .d121{transform:translate(557px,-1px) scale(0.0);--p1:translate(543px,156px) scale(53.4);--p2:translate(563px,-42px) scale(0.0);--p3:translate(546px,48px) scale(0.0);--p4:translate(548px,60px) scale(0.0);--p5:translate(556px,32px) scale(0.0)}
+    .d122{transform:translate(478px,3px) scale(0.0);--p1:translate(451px,142px) scale(39.3);--p2:translate(489px,-30px) scale(0.0);--p3:translate(457px,52px) scale(0.0);--p4:translate(459px,66px) scale(0.0);--p5:translate(476px,40px) scale(0.0)}
+    .d123{transform:translate(399px,-2px) scale(0.0);--p1:translate(361px,120px) scale(22.5);--p2:translate(415px,-21px) scale(0.0);--p3:translate(367px,48px) scale(0.0);--p4:translate(371px,63px) scale(0.0);--p5:translate(397px,36px) scale(0.0)}
+    .d124{transform:translate(322px,-17px) scale(0.0);--p1:translate(273px,90px) scale(8.5);--p2:translate(340px,-16px) scale(0.0);--p3:translate(278px,37px) scale(0.0);--p4:translate(283px,51px) scale(0.0);--p5:translate(318px,22px) scale(0.0)}
+    .d125{transform:translate(252px,4px) scale(0.0);--p1:translate(93px,-9px) scale(17.9);--p2:translate(178px,-39px) scale(7.8);--p3:translate(58px,-2px) scale(0.0);--p4:translate(269px,-33px) scale(12.7);--p5:translate(217px,3px) scale(0.0)}
+    .d126{transform:translate(254px,-7px) scale(0.0);--p1:translate(95px,-18px) scale(17.9);--p2:translate(180px,-50px) scale(7.6);--p3:translate(59px,-9px) scale(0.0);--p4:translate(269px,-39px) scale(12.7);--p5:translate(220px,-7px) scale(0.0)}
+    .d127{transform:translate(257px,-17px) scale(0.0);--p1:translate(99px,-25px) scale(18.1);--p2:translate(184px,-58px) scale(7.2);--p3:translate(62px,-15px) scale(0.0);--p4:translate(270px,-45px) scale(12.7);--p5:translate(225px,-16px) scale(0.0)}
+    .d128{transform:translate(263px,-25px) scale(0.0);--p1:translate(105px,-31px) scale(18.2);--p2:translate(191px,-63px) scale(6.7);--p3:translate(66px,-20px) scale(0.0);--p4:translate(273px,-50px) scale(12.6);--p5:translate(231px,-24px) scale(0.0)}
+    .d129{transform:translate(270px,-33px) scale(0.0);--p1:translate(113px,-34px) scale(18.3);--p2:translate(199px,-66px) scale(6.3);--p3:translate(70px,-25px) scale(0.0);--p4:translate(278px,-54px) scale(12.6);--p5:translate(238px,-31px) scale(0.0)}
+    .d130{transform:translate(279px,-39px) scale(0.0);--p1:translate(122px,-35px) scale(18.4);--p2:translate(210px,-66px) scale(6.2);--p3:translate(76px,-28px) scale(0.0);--p4:translate(283px,-57px) scale(12.6);--p5:translate(247px,-37px) scale(0.0)}
+    .d131{transform:translate(0px,-136px) scale(0.0);--p1:translate(0px,19px) scale(0.0);--p2:translate(0px,-145px) scale(7.6);--p3:translate(0px,-16px) scale(0.0);--p4:translate(0px,-111px) scale(0.0);--p5:translate(0px,-62px) scale(0.0)}
+    .d132{transform:translate(6px,-116px) scale(0.0);--p1:translate(3px,41px) scale(0.0);--p2:translate(4px,-124px) scale(7.9);--p3:translate(5px,-2px) scale(0.0);--p4:translate(4px,-87px) scale(0.0);--p5:translate(9px,-46px) scale(0.0)}
+    .d133{transform:translate(10px,-95px) scale(0.0);--p1:translate(5px,64px) scale(0.0);--p2:translate(7px,-103px) scale(8.7);--p3:translate(8px,12px) scale(0.0);--p4:translate(6px,-63px) scale(0.0);--p5:translate(14px,-30px) scale(0.0)}
+    .d134{transform:translate(11px,-74px) scale(0.0);--p1:translate(6px,87px) scale(0.0);--p2:translate(8px,-83px) scale(9.7);--p3:translate(9px,26px) scale(0.0);--p4:translate(7px,-39px) scale(0.0);--p5:translate(15px,-13px) scale(0.0)}
+    .d135{transform:translate(9px,-53px) scale(0.0);--p1:translate(6px,110px) scale(0.0);--p2:translate(7px,-62px) scale(10.5);--p3:translate(8px,40px) scale(0.0);--p4:translate(7px,-15px) scale(0.0);--p5:translate(12px,3px) scale(0.0)}
+    .d136{transform:translate(5px,-32px) scale(0.0);--p1:translate(5px,132px) scale(0.0);--p2:translate(5px,-41px) scale(10.8);--p3:translate(5px,55px) scale(0.0);--p4:translate(5px,9px) scale(0.0);--p5:translate(5px,20px) scale(0.0)}
+    .d137{transform:translate(124px,-21px) scale(0.0);--p1:translate(137px,23px) scale(0.0);--p2:translate(164px,25px) scale(0.0);--p3:translate(135px,18px) scale(0.0);--p4:translate(97px,-68px) scale(18.2);--p5:translate(145px,-17px) scale(0.0)}
+    .d138{transform:translate(132px,-8px) scale(0.0);--p1:translate(146px,35px) scale(0.0);--p2:translate(175px,29px) scale(0.0);--p3:translate(145px,26px) scale(0.0);--p4:translate(117px,-60px) scale(18.1);--p5:translate(153px,-4px) scale(0.0)}
+    .d139{transform:translate(142px,-5px) scale(0.0);--p1:translate(157px,36px) scale(0.0);--p2:translate(186px,29px) scale(0.0);--p3:translate(155px,28px) scale(0.0);--p4:translate(137px,-61px) scale(17.7);--p5:translate(164px,-2px) scale(0.0)}
+    .d140{transform:translate(155px,-11px) scale(0.0);--p1:translate(169px,28px) scale(0.0);--p2:translate(197px,25px) scale(0.0);--p3:translate(167px,23px) scale(0.0);--p4:translate(157px,-69px) scale(17.6);--p5:translate(177px,-11px) scale(0.0)}
+    .d141{transform:translate(513px,-300px) scale(6.9);--p1:translate(285px,11px) scale(6.9);--p2:translate(338px,-406px) scale(6.9);--p3:translate(132px,-344px) scale(6.9);--p4:translate(285px,-375px) scale(6.9);--p5:translate(310px,-388px) scale(6.8)}
+    .d142{transform:translate(517px,-304px) scale(6.3);--p1:translate(291px,14px) scale(6.2);--p2:translate(339px,-407px) scale(6.3);--p3:translate(132px,-350px) scale(6.3);--p4:translate(286px,-379px) scale(6.3);--p5:translate(312px,-391px) scale(6.2)}
+    .d143{transform:translate(520px,-308px) scale(5.6);--p1:translate(297px,16px) scale(5.6);--p2:translate(340px,-409px) scale(5.6);--p3:translate(133px,-355px) scale(5.6);--p4:translate(287px,-382px) scale(5.6);--p5:translate(315px,-393px) scale(5.5)}
+    .d144{transform:translate(339px,376px) scale(8.8);--p1:translate(263px,327px) scale(0.0);--p2:translate(247px,-181px) scale(0.0);--p3:translate(423px,-356px) scale(8.8);--p4:translate(390px,72px) scale(0.0);--p5:translate(295px,397px) scale(0.0)}
+    .d145{transform:translate(341px,379px) scale(7.8);--p1:translate(265px,332px) scale(0.0);--p2:translate(246px,-185px) scale(0.0);--p3:translate(425px,-361px) scale(7.8);--p4:translate(393px,75px) scale(0.0);--p5:translate(296px,399px) scale(0.0)}
+    .d146{transform:translate(343px,382px) scale(6.9);--p1:translate(268px,336px) scale(0.0);--p2:translate(245px,-188px) scale(0.0);--p3:translate(428px,-366px) scale(6.9);--p4:translate(397px,78px) scale(0.0);--p5:translate(297px,400px) scale(0.0)}
+    .d147{transform:translate(436px,53px) scale(10.8);--p1:translate(379px,125px) scale(0.0);--p2:translate(468px,36px) scale(0.0);--p3:translate(348px,169px) scale(10.9);--p4:translate(432px,137px) scale(0.0);--p5:translate(289px,52px) scale(0.0)}
+    .d148{transform:translate(442px,48px) scale(9.5);--p1:translate(384px,125px) scale(0.0);--p2:translate(472px,34px) scale(0.0);--p3:translate(356px,170px) scale(9.6);--p4:translate(436px,135px) scale(0.0);--p5:translate(290px,50px) scale(0.0)}
+    .d149{transform:translate(447px,43px) scale(8.3);--p1:translate(388px,124px) scale(0.0);--p2:translate(476px,33px) scale(0.0);--p3:translate(365px,171px) scale(8.4);--p4:translate(440px,133px) scale(0.0);--p5:translate(290px,47px) scale(0.0)}
   </style>
   <defs>
-    <filter id="press-soot" filterUnits="userSpaceOnUse" x="-571" y="-423" width="1142" height="842" color-interpolation-filters="sRGB">
-      <feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves="3" seed="4" result="tooth"/>
+    <filter id="press" filterUnits="userSpaceOnUse" x="-581" y="-459" width="1162" height="904" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves="3" seed="11" result="tooth"/>
       <feGaussianBlur in="SourceGraphic" stdDeviation="7"/>
       <feDisplacementMap in2="tooth" scale="46" xChannelSelector="R" yChannelSelector="G"/>
       <feGaussianBlur stdDeviation="1.6"/>
       <feColorMatrix values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 18 0 0 0 -7"/>
     </filter>
-    <mask id="soot" maskUnits="userSpaceOnUse" x="-571" y="-423" width="1142" height="842">
-      <g filter="url(#press-soot)"><rect x="-571" y="-423" width="1142" height="842"/><g><circle class="s0" r="1"/><circle class="s1" r="1"/><circle class="s2" r="1"/><circle class="s3" r="1"/><circle class="s4" r="1"/><circle class="s5" r="1"/><circle class="s6" r="1"/><circle class="s7" r="1"/><circle class="s8" r="1"/><circle class="s9" r="1"/><circle class="s10" r="1"/><circle class="s11" r="1"/><circle class="s12" r="1"/><circle class="s13" r="1"/><circle class="s14" r="1"/><circle class="s15" r="1"/><circle class="s16" r="1"/><circle class="s17" r="1"/><circle class="s18" r="1"/><circle class="s19" r="1"/><circle class="s20" r="1"/><circle class="s21" r="1"/><circle class="s22" r="1"/><circle class="s23" r="1"/><circle class="s24" r="1"/><circle class="s25" r="1"/><circle class="s26" r="1"/><circle class="s27" r="1"/><circle class="s28" r="1"/><circle class="s29" r="1"/><circle class="s30" r="1"/><circle class="s31" r="1"/><circle class="s32" r="1"/><circle class="s33" r="1"/><circle class="s34" r="1"/><circle class="s35" r="1"/><circle class="s36" r="1"/><circle class="s37" r="1"/><circle class="s38" r="1"/><circle class="s39" r="1"/><circle class="s40" r="1"/><circle class="s41" r="1"/><circle class="s42" r="1"/><circle class="s43" r="1"/><circle class="s44" r="1"/><circle class="s45" r="1"/><circle class="s46" r="1"/><circle class="s47" r="1"/><circle class="s48" r="1"/><circle class="s49" r="1"/><circle class="s50" r="1"/><circle class="s51" r="1"/><circle class="s52" r="1"/><circle class="s53" r="1"/><circle class="s54" r="1"/><circle class="s55" r="1"/><circle class="s56" r="1"/><circle class="s57" r="1"/><circle class="s58" r="1"/><circle class="s59" r="1"/><circle class="s60" r="1"/><circle class="s61" r="1"/><circle class="s62" r="1"/><circle class="s63" r="1"/><circle class="s64" r="1"/><circle class="s65" r="1"/><circle class="s66" r="1"/><circle class="s67" r="1"/><circle class="s68" r="1"/><circle class="s69" r="1"/><circle class="s70" r="1"/><circle class="s71" r="1"/><circle class="s72" r="1"/><circle class="s73" r="1"/><circle class="s74" r="1"/><circle class="s75" r="1"/><circle class="s76" r="1"/><circle class="s77" r="1"/><circle class="s78" r="1"/><circle class="s79" r="1"/><circle class="s80" r="1"/><circle class="s81" r="1"/><circle class="s82" r="1"/><circle class="s83" r="1"/><circle class="s84" r="1"/><circle class="s85" r="1"/><circle class="s86" r="1"/><circle class="s87" r="1"/><circle class="s88" r="1"/><circle class="s89" r="1"/><circle class="s90" r="1"/><circle class="s91" r="1"/><circle class="s92" r="1"/><circle class="s93" r="1"/><circle class="s94" r="1"/><circle class="s95" r="1"/><circle class="s96" r="1"/><circle class="s97" r="1"/><circle class="s98" r="1"/><circle class="s99" r="1"/><circle class="s100" r="1"/><circle class="s101" r="1"/><circle class="s102" r="1"/><circle class="s103" r="1"/><circle class="s104" r="1"/><circle class="s105" r="1"/><circle class="s106" r="1"/><circle class="s107" r="1"/><circle class="s108" r="1"/><circle class="s109" r="1"/><circle class="s110" r="1"/><circle class="s111" r="1"/><circle class="s112" r="1"/><circle class="s113" r="1"/><circle class="s114" r="1"/><circle class="s115" r="1"/><circle class="s116" r="1"/><circle class="s117" r="1"/><circle class="s118" r="1"/><circle class="s119" r="1"/><circle class="s120" r="1"/><circle class="s121" r="1"/><circle class="s122" r="1"/><circle class="s123" r="1"/><circle class="s124" r="1"/><circle class="s125" r="1"/><circle class="s126" r="1"/><circle class="s127" r="1"/><circle class="s128" r="1"/><circle class="s129 air" r="1"/><circle class="s130 air" r="1"/><circle class="s131 air" r="1"/><circle class="s132 air" r="1"/><circle class="s133 air" r="1"/><circle class="s134 air" r="1"/><circle class="s135 air" r="1"/><circle class="s136 air" r="1"/><circle class="s137 air" r="1"/><circle class="s138 air" r="1"/><circle class="s139 air" r="1"/><circle class="s140 air" r="1"/><circle class="s141 air" r="1"/><circle class="s142" r="1"/><circle class="s143" r="1"/><circle class="s144" r="1"/><circle class="s145" r="1"/><circle class="s146" r="1"/><circle class="s147" r="1"/><circle class="s148" r="1"/><circle class="s149" r="1"/><circle class="s150" r="1"/><circle class="s151" r="1"/><circle class="s152" r="1"/></g><g transform="scale(-1 1)"><circle class="s0" r="1"/><circle class="s1" r="1"/><circle class="s2" r="1"/><circle class="s3" r="1"/><circle class="s4" r="1"/><circle class="s5" r="1"/><circle class="s6" r="1"/><circle class="s7" r="1"/><circle class="s8" r="1"/><circle class="s9" r="1"/><circle class="s10" r="1"/><circle class="s11" r="1"/><circle class="s12" r="1"/><circle class="s13" r="1"/><circle class="s14" r="1"/><circle class="s15" r="1"/><circle class="s16" r="1"/><circle class="s17" r="1"/><circle class="s18" r="1"/><circle class="s19" r="1"/><circle class="s20" r="1"/><circle class="s21" r="1"/><circle class="s22" r="1"/><circle class="s23" r="1"/><circle class="s24" r="1"/><circle class="s25" r="1"/><circle class="s26" r="1"/><circle class="s27" r="1"/><circle class="s28" r="1"/><circle class="s29" r="1"/><circle class="s30" r="1"/><circle class="s31" r="1"/><circle class="s32" r="1"/><circle class="s33" r="1"/><circle class="s34" r="1"/><circle class="s35" r="1"/><circle class="s36" r="1"/><circle class="s37" r="1"/><circle class="s38" r="1"/><circle class="s39" r="1"/><circle class="s40" r="1"/><circle class="s41" r="1"/><circle class="s42" r="1"/><circle class="s43" r="1"/><circle class="s44" r="1"/><circle class="s45" r="1"/><circle class="s46" r="1"/><circle class="s47" r="1"/><circle class="s48" r="1"/><circle class="s49" r="1"/><circle class="s50" r="1"/><circle class="s51" r="1"/><circle class="s52" r="1"/><circle class="s53" r="1"/><circle class="s54" r="1"/><circle class="s55" r="1"/><circle class="s56" r="1"/><circle class="s57" r="1"/><circle class="s58" r="1"/><circle class="s59" r="1"/><circle class="s60" r="1"/><circle class="s61" r="1"/><circle class="s62" r="1"/><circle class="s63" r="1"/><circle class="s64" r="1"/><circle class="s65" r="1"/><circle class="s66" r="1"/><circle class="s67" r="1"/><circle class="s68" r="1"/><circle class="s69" r="1"/><circle class="s70" r="1"/><circle class="s71" r="1"/><circle class="s72" r="1"/><circle class="s73" r="1"/><circle class="s74" r="1"/><circle class="s75" r="1"/><circle class="s76" r="1"/><circle class="s77" r="1"/><circle class="s78" r="1"/><circle class="s79" r="1"/><circle class="s80" r="1"/><circle class="s81" r="1"/><circle class="s82" r="1"/><circle class="s83" r="1"/><circle class="s84" r="1"/><circle class="s85" r="1"/><circle class="s86" r="1"/><circle class="s87" r="1"/><circle class="s88" r="1"/><circle class="s89" r="1"/><circle class="s90" r="1"/><circle class="s91" r="1"/><circle class="s92" r="1"/><circle class="s93" r="1"/><circle class="s94" r="1"/><circle class="s95" r="1"/><circle class="s96" r="1"/><circle class="s97" r="1"/><circle class="s98" r="1"/><circle class="s99" r="1"/><circle class="s100" r="1"/><circle class="s101" r="1"/><circle class="s102" r="1"/><circle class="s103" r="1"/><circle class="s104" r="1"/><circle class="s105" r="1"/><circle class="s106" r="1"/><circle class="s107" r="1"/><circle class="s108" r="1"/><circle class="s109" r="1"/><circle class="s110" r="1"/><circle class="s111" r="1"/><circle class="s112" r="1"/><circle class="s113" r="1"/><circle class="s114" r="1"/><circle class="s115" r="1"/><circle class="s116" r="1"/><circle class="s117" r="1"/><circle class="s118" r="1"/><circle class="s119" r="1"/><circle class="s120" r="1"/><circle class="s121" r="1"/><circle class="s122" r="1"/><circle class="s123" r="1"/><circle class="s124" r="1"/><circle class="s125" r="1"/><circle class="s126" r="1"/><circle class="s127" r="1"/><circle class="s128" r="1"/><circle class="s129 air" r="1"/><circle class="s130 air" r="1"/><circle class="s131 air" r="1"/><circle class="s132 air" r="1"/><circle class="s133 air" r="1"/><circle class="s134 air" r="1"/><circle class="s135 air" r="1"/><circle class="s136 air" r="1"/><circle class="s137 air" r="1"/><circle class="s138 air" r="1"/><circle class="s139 air" r="1"/><circle class="s140 air" r="1"/><circle class="s141 air" r="1"/><circle class="s142" r="1"/><circle class="s143" r="1"/><circle class="s144" r="1"/><circle class="s145" r="1"/><circle class="s146" r="1"/><circle class="s147" r="1"/><circle class="s148" r="1"/><circle class="s149" r="1"/><circle class="s150" r="1"/><circle class="s151" r="1"/><circle class="s152" r="1"/></g></g>
-    </mask>
-    <filter id="press-carmine" filterUnits="userSpaceOnUse" x="-372" y="-107" width="744" height="535" color-interpolation-filters="sRGB">
-      <feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves="3" seed="4" result="tooth"/>
-      <feGaussianBlur in="SourceGraphic" stdDeviation="7"/>
-      <feDisplacementMap in2="tooth" scale="46" xChannelSelector="R" yChannelSelector="G"/>
-      <feGaussianBlur stdDeviation="1.6"/>
-      <feColorMatrix values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 18 0 0 0 -7"/>
-    </filter>
-    <mask id="carmine" maskUnits="userSpaceOnUse" x="-372" y="-107" width="744" height="535">
-      <g filter="url(#press-carmine)"><rect x="-372" y="-107" width="744" height="535"/><g><circle class="c0" r="1"/><circle class="c1" r="1"/><circle class="c2" r="1"/><circle class="c3" r="1"/><circle class="c4" r="1"/><circle class="c5" r="1"/><circle class="c6" r="1"/></g><g transform="scale(-1 1)"><circle class="c0" r="1"/><circle class="c1" r="1"/><circle class="c2" r="1"/><circle class="c3" r="1"/><circle class="c4" r="1"/><circle class="c5" r="1"/><circle class="c6" r="1"/></g></g>
+    <mask id="soot" maskUnits="userSpaceOnUse" x="-581" y="-459" width="1162" height="904">
+      <g filter="url(#press)"><rect x="-581" y="-459" width="1162" height="904" fill="#000"/><g><circle class="d0" r="1"/><circle class="d1" r="1"/><circle class="d2" r="1"/><circle class="d3" r="1"/><circle class="d4" r="1"/><circle class="d5" r="1"/><circle class="d6" r="1"/><circle class="d7" r="1"/><circle class="d8" r="1"/><circle class="d9" r="1"/><circle class="d10" r="1"/><circle class="d11" r="1"/><circle class="d12" r="1"/><circle class="d13" r="1"/><circle class="d14" r="1"/><circle class="d15" r="1"/><circle class="d16" r="1"/><circle class="d17" r="1"/><circle class="d18" r="1"/><circle class="d19" r="1"/><circle class="d20" r="1"/><circle class="d21" r="1"/><circle class="d22" r="1"/><circle class="d23" r="1"/><circle class="d24" r="1"/><circle class="d25" r="1"/><circle class="d26" r="1"/><circle class="d27" r="1"/><circle class="d28" r="1"/><circle class="d29" r="1"/><circle class="d30" r="1"/><circle class="d31" r="1"/><circle class="d32" r="1"/><circle class="d33" r="1"/><circle class="d34" r="1"/><circle class="d35" r="1"/><circle class="d36" r="1"/><circle class="d37" r="1"/><circle class="d38" r="1"/><circle class="d39" r="1"/><circle class="d40" r="1"/><circle class="d41" r="1"/><circle class="d42" r="1"/><circle class="d43" r="1"/><circle class="d44" r="1"/><circle class="d45" r="1"/><circle class="d46" r="1"/><circle class="d47" r="1"/><circle class="d48" r="1"/><circle class="d49" r="1"/><circle class="d50" r="1"/><circle class="d51" r="1"/><circle class="d52" r="1"/><circle class="d53" r="1"/><circle class="d54" r="1"/><circle class="d55" r="1"/><circle class="d56" r="1"/><circle class="d57" r="1"/><circle class="d58" r="1"/><circle class="d59" r="1"/><circle class="d60" r="1"/><circle class="d61" r="1"/><circle class="d62" r="1"/><circle class="d63" r="1"/><circle class="d64" r="1"/><circle class="d65" r="1"/><circle class="d66" r="1"/><circle class="d67" r="1"/><circle class="d68" r="1"/><circle class="d69" r="1"/><circle class="d70" r="1"/><circle class="d71" r="1"/><circle class="d72" r="1"/><circle class="d73" r="1"/><circle class="d74" r="1"/><circle class="d75" r="1"/><circle class="d76" r="1"/><circle class="d77" r="1"/><circle class="d78" r="1"/><circle class="d79" r="1"/><circle class="d80" r="1"/><circle class="d81" r="1"/><circle class="d82" r="1"/><circle class="d83" r="1"/><circle class="d84" r="1"/><circle class="d85" r="1"/><circle class="d86" r="1"/><circle class="d87" r="1"/><circle class="d88" r="1"/><circle class="d89" r="1"/><circle class="d90" r="1"/><circle class="d91" r="1"/><circle class="d92" r="1"/><circle class="d93" r="1"/><circle class="d94" r="1"/><circle class="d95" r="1"/><circle class="d96" r="1"/><circle class="d97" r="1"/><circle class="d98" r="1"/><circle class="d99" r="1"/><circle class="d100" r="1"/><circle class="d101" r="1"/><circle class="d102" r="1"/><circle class="d103" r="1"/><circle class="d104" r="1"/><circle class="d105" r="1"/><circle class="d106" r="1"/><circle class="d107" r="1"/><circle class="d108" r="1"/><circle class="d109" r="1"/><circle class="d110" r="1"/><circle class="d111" r="1"/><circle class="d112" r="1"/><circle class="d113" r="1"/><circle class="d114 air" r="1"/><circle class="d115 air" r="1"/><circle class="d116 air" r="1"/><circle class="d117 air" r="1"/><circle class="d118 air" r="1"/><circle class="d119 air" r="1"/><circle class="d120 air" r="1"/><circle class="d121 air" r="1"/><circle class="d122 air" r="1"/><circle class="d123 air" r="1"/><circle class="d124 air" r="1"/><circle class="d125 air" r="1"/><circle class="d126 air" r="1"/><circle class="d127 air" r="1"/><circle class="d128 air" r="1"/><circle class="d129 air" r="1"/><circle class="d130 air" r="1"/><circle class="d131" r="1"/><circle class="d132" r="1"/><circle class="d133" r="1"/><circle class="d134" r="1"/><circle class="d135" r="1"/><circle class="d136" r="1"/><circle class="d137" r="1"/><circle class="d138" r="1"/><circle class="d139" r="1"/><circle class="d140" r="1"/><circle class="d141" r="1"/><circle class="d142" r="1"/><circle class="d143" r="1"/><circle class="d144" r="1"/><circle class="d145" r="1"/><circle class="d146" r="1"/><circle class="d147" r="1"/><circle class="d148" r="1"/><circle class="d149" r="1"/></g><g transform="scale(-1 1)"><circle class="d0" r="1"/><circle class="d1" r="1"/><circle class="d2" r="1"/><circle class="d3" r="1"/><circle class="d4" r="1"/><circle class="d5" r="1"/><circle class="d6" r="1"/><circle class="d7" r="1"/><circle class="d8" r="1"/><circle class="d9" r="1"/><circle class="d10" r="1"/><circle class="d11" r="1"/><circle class="d12" r="1"/><circle class="d13" r="1"/><circle class="d14" r="1"/><circle class="d15" r="1"/><circle class="d16" r="1"/><circle class="d17" r="1"/><circle class="d18" r="1"/><circle class="d19" r="1"/><circle class="d20" r="1"/><circle class="d21" r="1"/><circle class="d22" r="1"/><circle class="d23" r="1"/><circle class="d24" r="1"/><circle class="d25" r="1"/><circle class="d26" r="1"/><circle class="d27" r="1"/><circle class="d28" r="1"/><circle class="d29" r="1"/><circle class="d30" r="1"/><circle class="d31" r="1"/><circle class="d32" r="1"/><circle class="d33" r="1"/><circle class="d34" r="1"/><circle class="d35" r="1"/><circle class="d36" r="1"/><circle class="d37" r="1"/><circle class="d38" r="1"/><circle class="d39" r="1"/><circle class="d40" r="1"/><circle class="d41" r="1"/><circle class="d42" r="1"/><circle class="d43" r="1"/><circle class="d44" r="1"/><circle class="d45" r="1"/><circle class="d46" r="1"/><circle class="d47" r="1"/><circle class="d48" r="1"/><circle class="d49" r="1"/><circle class="d50" r="1"/><circle class="d51" r="1"/><circle class="d52" r="1"/><circle class="d53" r="1"/><circle class="d54" r="1"/><circle class="d55" r="1"/><circle class="d56" r="1"/><circle class="d57" r="1"/><circle class="d58" r="1"/><circle class="d59" r="1"/><circle class="d60" r="1"/><circle class="d61" r="1"/><circle class="d62" r="1"/><circle class="d63" r="1"/><circle class="d64" r="1"/><circle class="d65" r="1"/><circle class="d66" r="1"/><circle class="d67" r="1"/><circle class="d68" r="1"/><circle class="d69" r="1"/><circle class="d70" r="1"/><circle class="d71" r="1"/><circle class="d72" r="1"/><circle class="d73" r="1"/><circle class="d74" r="1"/><circle class="d75" r="1"/><circle class="d76" r="1"/><circle class="d77" r="1"/><circle class="d78" r="1"/><circle class="d79" r="1"/><circle class="d80" r="1"/><circle class="d81" r="1"/><circle class="d82" r="1"/><circle class="d83" r="1"/><circle class="d84" r="1"/><circle class="d85" r="1"/><circle class="d86" r="1"/><circle class="d87" r="1"/><circle class="d88" r="1"/><circle class="d89" r="1"/><circle class="d90" r="1"/><circle class="d91" r="1"/><circle class="d92" r="1"/><circle class="d93" r="1"/><circle class="d94" r="1"/><circle class="d95" r="1"/><circle class="d96" r="1"/><circle class="d97" r="1"/><circle class="d98" r="1"/><circle class="d99" r="1"/><circle class="d100" r="1"/><circle class="d101" r="1"/><circle class="d102" r="1"/><circle class="d103" r="1"/><circle class="d104" r="1"/><circle class="d105" r="1"/><circle class="d106" r="1"/><circle class="d107" r="1"/><circle class="d108" r="1"/><circle class="d109" r="1"/><circle class="d110" r="1"/><circle class="d111" r="1"/><circle class="d112" r="1"/><circle class="d113" r="1"/><circle class="d114 air" r="1"/><circle class="d115 air" r="1"/><circle class="d116 air" r="1"/><circle class="d117 air" r="1"/><circle class="d118 air" r="1"/><circle class="d119 air" r="1"/><circle class="d120 air" r="1"/><circle class="d121 air" r="1"/><circle class="d122 air" r="1"/><circle class="d123 air" r="1"/><circle class="d124 air" r="1"/><circle class="d125 air" r="1"/><circle class="d126 air" r="1"/><circle class="d127 air" r="1"/><circle class="d128 air" r="1"/><circle class="d129 air" r="1"/><circle class="d130 air" r="1"/><circle class="d131" r="1"/><circle class="d132" r="1"/><circle class="d133" r="1"/><circle class="d134" r="1"/><circle class="d135" r="1"/><circle class="d136" r="1"/><circle class="d137" r="1"/><circle class="d138" r="1"/><circle class="d139" r="1"/><circle class="d140" r="1"/><circle class="d141" r="1"/><circle class="d142" r="1"/><circle class="d143" r="1"/><circle class="d144" r="1"/><circle class="d145" r="1"/><circle class="d146" r="1"/><circle class="d147" r="1"/><circle class="d148" r="1"/><circle class="d149" r="1"/></g></g>
     </mask>
   </defs>
   <g transform="translate(809 500)">
     <text x="-6" y="85" fill="var(--ink)">Blo<tspan>t</tspan></text>
-    <g mask="url(#soot)"><rect x="-571" y="-423" width="1142" height="842" fill="var(--ink)"/><text x="-6" y="85" fill="var(--ground)">Blo<tspan>t</tspan></text></g>
-    <g mask="url(#carmine)"><rect x="-372" y="-107" width="744" height="535" fill="var(--red)"/><text x="-6" y="85" fill="var(--ground)">Blo<tspan>t</tspan></text></g>
+    <g mask="url(#soot)"><rect x="-581" y="-459" width="1162" height="904" fill="var(--ink)"/><text x="-6" y="85" fill="var(--ground)">Blo<tspan>t</tspan></text></g>
   </g>
 </svg>
