@@ -1,4 +1,4 @@
-import { execFileSync } from "node:child_process";
+import { execFileSync, spawnSync } from "node:child_process";
 import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { parseArgs } from "node:util";
@@ -71,6 +71,10 @@ button.addEventListener("click", () => { button.textContent = "Count " + ++count
   if (values["single-file"]) await template("single-file.ts", "vite.config.ts");
   else await write("vite.config.ts", `import { defineConfig } from "vite";\n\nexport default defineConfig({ base: "/${slug}/" });`);
 
+  const published = spawnSync("git", ["merge-base", "--is-ancestor", sha, "origin/master"], { cwd: import.meta.dirname });
+  if (published.status !== 0) {
+    console.warn(`Warning: local Git cannot confirm that origin/master contains HEAD ${sha}. The pinned codeload archive must be public before npm install.`);
+  }
   console.log(`Created ${dir}. In that directory, run:
 npm install && npx playwright install chromium
 npm run icons && npm run check

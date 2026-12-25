@@ -64,8 +64,9 @@ npx yalethomas-check --live --rev <sha-of-app>
   that artwork changes.
 - `--dist dir` also checks the built description, static publisher link and
   dot, project-local icon links, pixels, ICO sizes and any declared touch
-  icon. A missing static signature on a scripted page warns. Review rendered
-  appearance, focus and animation in a browser.
+  icon. Script-rendered signatures and dot colors that cannot be resolved
+  statically produce warnings. Review wordmark typography, keyboard focus,
+  target size, visual legibility and animation in a browser.
 - `--live` retries the canonical URL and checks HTTP status, HTML and image
   content types. Optional `--rev` requires a matching
   `<meta name="revision" content="…">` in the deployed HTML.

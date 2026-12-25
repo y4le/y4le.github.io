@@ -56,3 +56,20 @@ test("enforces CSS cycles, shorthand delays and matching SMIL durations", async 
   assert.deepEqual(await check(animated("animation: hop 3s, skip 2s -1s; animation-delay: 1s")),
     ["animation-delay", "animation-delay", "animation-duration", "dur"]);
 });
+
+test("CSS resets and reduced-motion overrides do not affect normal cycles", async t => {
+  const check = await fixture(t);
+  const resets = ["none", "initial", "inherit", "unset", "revert", "revert-layer"]
+    .map(value => `animation: ${value} !important`).join(";");
+  const card = template.replace("</style>", `
+    .a { animation: run 2s !important }
+    .b { ${resets} }
+    @media (prefers-reduced-motion: reduce) {
+      .a { animation: none !important }
+      .b { animation-duration: .01ms !important }
+    }
+    .c { animation: loop 4s }
+  </style>`);
+  assert.deepEqual(await check(card), []);
+  assert.deepEqual(await check(card.replace("loop 4s", "loop 3s")), ["animation-duration"]);
+});

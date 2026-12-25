@@ -64,7 +64,23 @@ function milliseconds(value) {
   return time ? Number(time[1]) * (time[2] === "s" ? 1000 : 1) : NaN;
 }
 
+// Reduced-motion overrides (often .01ms) are not part of the normal timeline.
+function motionStyles(css) {
+  const reduced = /@media\s*(?:screen\s+and\s*)?\(\s*prefers-reduced-motion\s*:\s*reduce\s*\)\s*\{/i;
+  let match;
+  while ((match = reduced.exec(css))) {
+    let end = match.index + match[0].length;
+    for (let depth = 1; depth && end < css.length; end++) {
+      if (css[end] === "{") depth++;
+      if (css[end] === "}") depth--;
+    }
+    css = css.slice(0, match.index) + css.slice(end);
+  }
+  return css.replace(/!\s*important\b/gi, "");
+}
+
 function checkAnimation(css, nodes, source, report) {
+  css = motionStyles(css);
   const variables = new Map(Array.from(css.matchAll(/(--[\w-]+)\s*:\s*([^;}]+)/g), m => [m[1], m[2].trim()]));
   const resolved = css.replace(/var\(\s*(--[\w-]+)\s*\)/g, (ref, key) => variables.get(key) ?? ref)
     .replace(/calc\(\s*([\d.]+m?s)\s*\*\s*([\d.]+)\s*\)/gi, (_, time, n) => milliseconds(time) * n + "ms");
@@ -72,12 +88,13 @@ function checkAnimation(css, nodes, source, report) {
   if (/:hover\b/i.test(css)) report("animation", "Start on the document timeline without hover");
   for (const [, property, value] of resolved.matchAll(/\banimation(-duration|-delay)?\s*:\s*([^;}]+)/gi)) {
     for (const part of value.split(/,(?![^()]*\))/)) {
+      if (/^(?:none|initial|inherit|unset|revert|revert-layer)$/i.test(part.trim())) continue;
       const times = part.match(/(?<![\w.-])-?[\d.]+m?s\b/g) ?? [];
       if (property?.toLowerCase() === "-delay" || (!property && times.length > 1)) {
         report("animation-delay", "Remove delays, including shorthand delays");
-      } else if (part.trim() !== "none" && !(milliseconds(times[0]) > 0)) {
+      } else if (!(milliseconds(times[0]) > 0)) {
         report("animation-duration", "Use a positive duration in s or ms");
-      } else if (times.length) {
+      } else {
         durations.add(milliseconds(times[0]));
       }
     }

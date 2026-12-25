@@ -6,7 +6,7 @@ import { opaque, readLocal, renderSvg } from "./card-svg.mjs";
 import { assert, projectSlug } from "./project-manifest.mjs";
 
 const { getElementsByTagName: tags, textContent } = DomUtils;
-const sizes = [16, 32, 48];
+const requiredSizes = [16, 32, 48];
 
 function localURL(href, base) {
   const url = new URL(href, base);
@@ -17,7 +17,7 @@ function localURL(href, base) {
 
 function icons(doc, base, report, live = false) {
   const links = [];
-  for (const { attribs: { rel, href, type } } of tags("link", doc.children)) {
+  for (const { attribs: { rel, href, type, sizes } } of tags("link", doc.children)) {
     const tokens = rel?.toLowerCase().split(/\s+/) ?? [];
     const touch = tokens.includes("apple-touch-icon");
     if (!touch && !tokens.includes("icon")) continue;
@@ -27,7 +27,7 @@ function icons(doc, base, report, live = false) {
       const ext = path.extname(url.pathname).toLowerCase();
       if (!live && touch && ext !== ".png") report("apple-touch-icon", "Link a 180×180 PNG");
       if (!live && ext === ".svg" && type !== "image/svg+xml") report("type", 'Set type="image/svg+xml" on SVG icons');
-      links.push({ url, ext, touch });
+      links.push({ url, ext, touch, sizes });
     } catch (error) {
       report("href", error.message);
     }
@@ -70,21 +70,39 @@ function checkIco(bytes, report) {
       frame.length >= 40 + size * size, "Regenerate the ICO bitmap");
     frames.add(size);
   }
-  if (!sizes.every(size => frames.has(size))) report("frames", "Include 16, 32 and 48 pixel ICO frames");
+  if (!requiredSizes.every(size => frames.has(size))) report("frames", "Include 16, 32 and 48 pixel ICO frames");
+  return frames;
+}
+
+function switcherLabel(anchor) {
+  let suffix = "";
+  for (let node = anchor.next; node; node = node.next) {
+    suffix += textContent(node).trim();
+    if (suffix && suffix !== "/") break;
+  }
+  return "yalethom.as" + suffix;
+}
+
+function dotColor(style) {
+  return /(?:^|;)\s*color\s*:\s*([^;!]+)/i.exec(style)?.[1].trim().toLowerCase();
 }
 
 async function checkSignature(doc, base, dist, label, report) {
-  const anchor = tags("a", doc.children).find(node => textContent(node).trim().startsWith("yalethom.as/"));
+  const anchors = tags("a", doc.children);
+  const combined = anchors.find(node => textContent(node).trim().startsWith("yalethom.as/"));
+  const anchor = combined ?? anchors.find(node => textContent(node).trim() === "yalethom.as");
   if (!anchor) {
     const dynamic = tags("script", doc.children).length > 0;
     return report("signature", `Verify ${label} in the rendered page or add a static publisher link`, dynamic);
   }
-  if (textContent(anchor).trim() !== label || !anchor.attribs["aria-label"]?.includes(label) ||
-      anchor.attribs.href !== "https://yalethom.as/") {
-    report("signature", `Link ${label} to https://yalethom.as/ with aria-label="${label}, publisher home"`);
+  const valid = combined
+    ? textContent(anchor).trim() === label && anchor.attribs["aria-label"]?.includes(label)
+    : switcherLabel(anchor) === label;
+  if (!valid || anchor.attribs.href !== "https://yalethom.as/") {
+    report("signature", `Link ${label} to https://yalethom.as/ with aria-label="${label}, publisher home" or use a path switcher`);
   }
   const dot = DomUtils.findOne(node => textContent(node) === ".", anchor.children);
-  let color = dot?.attribs.style;
+  let color = dotColor(dot?.attribs.style);
   if (!color && dot) {
     const selectors = node => [node.name, "#" + node.attribs.id,
       ...(node.attribs.class?.split(/\s+/).map(c => "." + c) ?? [])];
@@ -99,10 +117,14 @@ async function checkSignature(doc, base, dist, label, report) {
       } catch { /* A missing or external style cannot verify the dot. */ }
     }
     for (const [, selector, rules] of styles.join("\n").matchAll(/([^{}]+)\{([^{}]+)\}/g)) {
-      if (selector.split(",").some(s => matches.includes(s.trim())) && /\bcolor\s*:/i.test(rules)) color = rules;
+      if (selector.split(",").some(s => matches.includes(s.trim()))) color = dotColor(rules) ?? color;
     }
   }
-  if (!/(?:^|;)\s*color\s*:\s*#c1432e\b/i.test(color ?? "")) report("signature.dot", "Set the signature dot color to #c1432e");
+  if (!color || /\bvar\(|^(?:currentcolor|inherit|initial|unset|revert|revert-layer)$/.test(color)) {
+    report("signature.dot", "Verify the computed signature dot color is #c1432e in a browser", true);
+  } else if (color !== "#c1432e") {
+    report("signature.dot", "Set the signature dot color to #c1432e");
+  }
 }
 
 export async function checkDist(project, dist, issue) {
@@ -114,12 +136,18 @@ export async function checkDist(project, dist, issue) {
     report("description", 'Add <meta name="description" content="…">');
   }
   await checkSignature(doc, base, dist, "yalethom.as/" + projectSlug(project), report);
-  for (const { url, ext, touch } of icons(doc, base, report)) {
+  for (const { url, ext, touch, sizes } of icons(doc, base, report)) {
     const name = decodeURIComponent(url.pathname.slice(base.pathname.length));
     const problem = (field, fix) => issue(path.join(dist, name), field, fix);
     try {
       const bytes = await readLocal(dist, name);
-      if (ext === ".ico") checkIco(bytes, problem);
+      if (ext === ".ico") {
+        const frames = checkIco(bytes, problem);
+        const actual = [...frames].map(size => size + "x" + size);
+        if (sizes !== undefined && sizes.toLowerCase().trim().split(/\s+/).some(size => !actual.includes(size))) {
+          report("sizes", "Declare only sizes present in " + name + ": " + actual.join(" "));
+        }
+      }
       if (ext === ".png") checkPixels(PNG.sync.read(bytes), touch ? 180 : null, problem);
       if (ext === ".svg") {
         const image = await renderSvg(String(bytes), problem);

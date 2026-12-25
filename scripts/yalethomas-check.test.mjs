@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { spawnSync } from "node:child_process";
+import { execFileSync, spawnSync } from "node:child_process";
 import { once } from "node:events";
 import { copyFile, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { createServer } from "node:http";
@@ -50,6 +50,28 @@ test("both starter presets pass source checks, pin CI and refuse overwrites", as
   }
 });
 
+test("starter warns when its pinned commit is absent from origin/master", async t => {
+  const dir = await mkdtemp(path.join(tmpdir(), "starter-git-"));
+  t.after(() => rm(dir, { recursive: true, force: true }));
+  const env = { ...process.env, GIT_DIR: path.join(dir, ".git"), GIT_WORK_TREE: dir };
+  const git = (...args) => execFileSync("git", args, { cwd: dir, env });
+  git("init", "-q", "-b", "fixture");
+  const commit = () => git("-c", "user.name=Test", "-c", "user.email=test@example.org",
+    "commit", "--allow-empty", "--no-gpg-sign", "-qm", "fixture");
+  commit();
+  git("update-ref", "refs/remotes/origin/master", "HEAD");
+  const generate = slug => {
+    const result = spawnSync(process.execPath, [
+      path.join(import.meta.dirname, "new-project.mjs"), slug, "--dir", slug, "--title", "Toy",
+    ], { cwd: dir, encoding: "utf8", env });
+    assert.equal(result.status, 0, result.stderr);
+    return result.stderr;
+  };
+  assert.equal(generate("published"), "");
+  commit();
+  assert.match(generate("unpublished"), /Warning: .*origin\/master.*HEAD.*codeload.*npm install/);
+});
+
 test("source diagnostics include slug, missing SVG and manifest validation", async t => {
   const dir = await scaffold(t);
   await rm(path.join(dir, ".yalethomas/card.svg"));
@@ -63,6 +85,39 @@ test("source diagnostics include slug, missing SVG and manifest validation", asy
 });
 
 const links = '<link rel="icon" href="./favicon.svg" type="image/svg+xml"><link rel="icon" href="./favicon.ico">';
+
+async function signatureFixture(t) {
+  const dir = await scaffold(t);
+  await copyFile(path.join(import.meta.dirname, "../favicon.ico"), path.join(dir, "public/favicon.ico"));
+  return async markup => {
+    await writeFile(path.join(dir, "public/index.html"), `<meta name="description" content="Toy">${links}${markup}`);
+    return check(dir, "--dist", "public");
+  };
+}
+
+test("dist warns about unresolved variables and selectors but fails wrong literal colors", async t => {
+  const built = await signatureFixture(t);
+  const markup = `<header class="publisher"><a href="https://yalethom.as/" aria-label="yalethom.as/toy, publisher home">
+    yalethom<span class="dot">.</span>as/toy</a></header>`;
+  for (const rule of [".dot {color:var(--oxide)}", ".publisher > a span {color:#c1432e}"]) {
+    const result = await built(`<style>${rule}</style>${markup}`);
+    assert.equal(result.ok, true);
+    assert.deepEqual(result.warnings.map(e => e.field), ["signature.dot"]);
+  }
+  const wrong = await built(`<style>.dot {color:red}</style>${markup}`);
+  assert.deepEqual(wrong.errors.map(e => e.field), ["signature.dot"]);
+});
+
+test("dist accepts static switcher links and text segments with the correct slug", async t => {
+  const built = await signatureFixture(t);
+  const group = `<nav aria-label="yalethom.as/toy">
+    <a href="https://yalethom.as/" aria-label="yalethom.as, publisher home">yalethom<span style="color:#c1432e">.</span>as</a>
+    <span aria-hidden="true">/</span>`;
+  for (const segment of ['<a href="/toy/" aria-current="page">toy</a>', "<span>toy</span>"]) {
+    assert.deepEqual(await built(group + segment + "</nav>"), { ok: true, errors: [], warnings: [] });
+  }
+  assert.equal((await built(group + "other</nav>")).errors[0].field, "signature");
+});
 
 test("dist checks real pixels, ICO frames, scoped icon paths, description and signature", async t => {
   const dir = await scaffold(t);
@@ -79,6 +134,9 @@ test("dist checks real pixels, ICO frames, scoped icon paths, description and si
   const built = () => check(dir, "--dist", "public");
   assert.deepEqual(built().errors, []);
 
+  await writeFile(index, html.replace("16x16 32x32 48x48", "16x16 256x256"));
+  assert.deepEqual(built().errors.map(e => e.field), ["sizes"]);
+
   touch.data[7] = 0;
   touch.data[0] = 255;
   await writeFile(png, PNG.sync.write(touch));
@@ -88,7 +146,7 @@ test("dist checks real pixels, ICO frames, scoped icon paths, description and si
   await writeFile(index, html.replace("description", "unused").replace("#c1432e", "#ffff00")
     .replace("./favicon.svg", "/favicon.svg").replace('rel="icon"', 'rel="shortcut icon"'));
   assert.deepEqual(built().errors.map(e => e.field),
-    ["description", "signature.dot", "rel", "href", "icon", "frames", "opacity", "ground"]);
+    ["description", "signature.dot", "rel", "href", "icon", "frames", "sizes", "opacity", "ground"]);
 
   await writeFile(index, `<meta name="description" content="Toy">${links}<script src="app.js"></script>`);
   assert.equal(built().warnings[0].field, "signature");
