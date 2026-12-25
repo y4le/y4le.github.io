@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{{description}}">
+  <meta name="revision" content="REVISION_MARKER">
+  <title>{{title}}</title>
+  <link rel="icon" href="./favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png" sizes="180x180">
+  <style>
+    :root { color-scheme: light dark; font-family: system-ui, sans-serif; }
+    body { margin: 0 auto; max-width: 60rem; padding: 2rem; }
+    header a { display: inline-block; color: inherit; text-decoration: none;
+      font: 500 14px/2 "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
+    header a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+    h1 { font-size: clamp(2rem, 8vw, 5rem); letter-spacing: -.05em; overflow-wrap: anywhere; }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="https://yalethom.as/" aria-label="yalethom.as/{{slug}}, publisher home">yalethom<span style="color:#c1432e">.</span>as/{{slug}}</a>
+  </header>
+  <main><h1>{{title}}</h1><button type="button">Count 0</button></main>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

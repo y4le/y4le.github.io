@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { mkdtemp, mkdir, readFile, stat, writeFile } from "node:fs/promises";
+import { mkdtemp, mkdir, readFile, rm, stat, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import test from "node:test";
@@ -24,12 +24,17 @@ function project(title, overrides = {}) {
   };
 }
 
-async function writeSourceProject(scanRoot, directory, declaration, svg = `<svg viewBox="0 0 1618 1000"><title>${declaration.title}</title></svg>\n`) {
+async function card(title) {
+  const source = await readFile(new URL("./starter/card.svg", import.meta.url), "utf8");
+  return source.replaceAll("{{title}}", title);
+}
+
+async function writeSourceProject(scanRoot, directory, declaration) {
   const metadata = path.join(scanRoot, directory, ".yalethomas");
   await mkdir(metadata, { recursive: true });
   await writeFile(path.join(metadata, "project.yaml"), stringify(declaration));
   if (declaration.svg !== null) {
-    await writeFile(path.join(scanRoot, directory, declaration.svg), svg);
+    await writeFile(path.join(scanRoot, directory, declaration.svg), await card(declaration.title));
   }
 }
 
@@ -52,8 +57,8 @@ test("rebuild mode replaces projects, copies SVGs, and leaves unrelated files al
   await writeFile(unmatchedAsset, "do not delete me\n");
   await writeFile(manifestPath, stringify({ projects: [project("Old", { svg: null })] }));
   await mkdir(path.join(scanRoot, "not-published", ".yalethomas"), { recursive: true });
-  await writeSourceProject(scanRoot, "zeta", project("Zeta"), "zeta-svg\n");
-  await writeSourceProject(scanRoot, "alpha", project("Alpha"), "alpha-svg\n");
+  await writeSourceProject(scanRoot, "zeta", project("Zeta"));
+  await writeSourceProject(scanRoot, "alpha", project("Alpha"));
 
   const result = await rebuildManifest({ scanRoot, manifestPath, assetDirectory });
   const aggregate = await readAggregate(manifestPath);
@@ -63,8 +68,8 @@ test("rebuild mode replaces projects, copies SVGs, and leaves unrelated files al
   assert.equal(Object.hasOwn(aggregate.value, "site"), false);
   assert.deepEqual(validateProjectList(aggregate.value.projects).map(({ title }) => title), ["Alpha", "Zeta"]);
   assert.equal(aggregate.value.projects[0].svg, "images/projects/alpha.svg");
-  assert.equal(await readFile(path.join(assetDirectory, "alpha.svg"), "utf8"), "alpha-svg\n");
-  assert.equal(await readFile(path.join(assetDirectory, "zeta.svg"), "utf8"), "zeta-svg\n");
+  assert.equal(await readFile(path.join(assetDirectory, "alpha.svg"), "utf8"), await card("Alpha"));
+  assert.equal(await readFile(path.join(assetDirectory, "zeta.svg"), "utf8"), await card("Zeta"));
   assert.equal(await readFile(unrelatedPath, "utf8"), "do not rebuild me\n");
   assert.equal(await readFile(unmatchedAsset, "utf8"), "do not delete me\n");
   assert.match(aggregate.source, /start: "2026-01"/);
@@ -224,4 +229,16 @@ test("a manifest carrying a site mapping is rejected in update mode", async () =
     rebuildManifest({ scanRoot, update: true, manifestPath, assetDirectory }),
     /still holds a site mapping; move it to site\.yaml/,
   );
+});
+
+test("rejects invalid artwork before copying assets or replacing the list", async t => {
+  const root = await mkdtemp(path.join(os.tmpdir(), "y4le-reject-card-"));
+  t.after(() => rm(root, { recursive: true, force: true }));
+  await writeSourceProject(root, "alpha", project("Alpha"));
+  await writeFile(path.join(root, "alpha/.yalethomas/card.svg"), await card("Not Alpha"));
+  const manifestPath = path.join(root, "projects.yaml");
+  const assetDirectory = path.join(root, "images");
+  await assert.rejects(rebuildManifest({ scanRoot: root, manifestPath, assetDirectory }), /Set <title> to Alpha/);
+  await assert.rejects(stat(manifestPath), { code: "ENOENT" });
+  await assert.rejects(stat(assetDirectory), { code: "ENOENT" });
 });

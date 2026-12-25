@@ -1,3 +1,4 @@
+import { readCard } from "./card-svg.mjs";
 import { randomUUID } from "node:crypto";
 import { readFile, readdir, mkdir, rename, stat, unlink, writeFile } from "node:fs/promises";
 import path from "node:path";
@@ -91,15 +92,11 @@ async function loadSourceProject(manifestPath, assetDirectory, aggregateRoot) {
     return { project, asset: null, manifestPath };
   }
 
-  const sourceSvg = path.resolve(repositoryRoot, project.svg);
-  const relativeSvg = path.relative(repositoryRoot, sourceSvg);
-  assert(
-    relativeSvg && !relativeSvg.startsWith("..") && !path.isAbsolute(relativeSvg),
-    `${manifestPath}: svg must remain inside its repository`,
-  );
-
-  const svgInfo = await stat(sourceSvg).catch(() => null);
-  assert(svgInfo?.isFile(), `${manifestPath}: svg references a missing file: ${project.svg}`);
+  const contents = await readCard(repositoryRoot, project, (field, fix, warning) => {
+    const message = `${manifestPath}: ${project.svg} ${field} — ${fix}`;
+    if (!warning) throw new Error(message);
+    console.warn(message);
+  });
 
   const slug = projectSlug(project);
   const destination = path.join(assetDirectory, `${slug}.svg`);
@@ -111,7 +108,7 @@ async function loadSourceProject(manifestPath, assetDirectory, aggregateRoot) {
 
   return {
     project: { ...project, svg: copiedPath },
-    asset: { destination, contents: await readFile(sourceSvg) },
+    asset: { destination, contents },
     manifestPath,
   };
 }

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1618 1000" role="img">
+  <title>{{title}}</title>
+  <style>
+    :root { color-scheme: light dark; }
+    :root[data-color-scheme="light"] { color-scheme: only light; }
+    :root[data-color-scheme="dark"] { color-scheme: only dark; }
+    text {
+      font: 720 236px Geist, Inter, 'Helvetica Neue', Arial, sans-serif;
+      letter-spacing: -0.06em;
+      fill: light-dark(#1a1814, #e8e3d5);
+    }
+  </style>
+  <text x="809" y="580" text-anchor="middle">{{title}}</text>
+</svg>

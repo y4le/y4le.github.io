@@ -5,7 +5,76 @@ aggregate project data, and [`site.yaml`](site.yaml), the hand-edited site
 configuration. The build produces a static `index.html`; a small script controls
 SVG animation playback.
 
-## Add a project
+## Add or update one project
+
+Once the public URL works, run these commands from this checkout (Node 22+,
+`npm ci` first). Substitute the project slug for `<slug>`.
+
+```sh
+npm run manifest -- --update ../<slug>
+npm run build && npm run check
+```
+
+**Omitting `--update` replaces the full project list** with just the projects
+under the supplied path. Update matches by title, ignoring case. Review
+`projects.yaml`, copied artwork and `index.html` before committing.
+
+## Start a project
+
+From a published commit of this repository, using Node 24, run
+
+```sh
+npm run new -- sundial --title "Sundial"
+cd ../sundial
+npm install && npx playwright install chromium
+npm run icons && npm run check
+```
+
+The default destination is a sibling directory. `--dir path` overrides it.
+Non-empty directories are refused. The starter uses Vite 8 and TypeScript.
+Pass `--single-file` to inline the production script as an IIFE with a CSP
+that blocks network connections. Icons remain separate files in both builds.
+
+Replace the counter demo, description, manifest and artwork. Commit the
+lockfile and generated icons. Use `npm run dev` for local Vite. The optional
+`npm run dev:tailnet` loads the installed tailnet-dev-host skill. For a custom
+install set `TAILNET_DEV_LAUNCHER` to its `node-vite/launcher.mjs` path.
+
+Enable GitHub Actions as the Pages source and register the project route
+using `~/dev/infra/docs/new-project.md`. The starter checks pull requests and
+pushes to `main`, including metadata changes. After a push deploys, it checks
+that the public URL serves that commit.
+
+## Project tools
+
+The starter pins this checkout's HEAD by public commit archive. To add the
+same tools to an existing app, substitute a published commit SHA and run
+
+```sh
+npm install -D https://codeload.github.com/y4le/y4le.github.io/tar.gz/<sha>
+npx yalethomas-check --slug <slug>
+npx yalethomas-check --dist dist
+npx yalethomas-check --live --rev <sha-of-app>
+```
+
+- `yalethomas-check [root]` checks the declaration and any SVG card. The
+  default root is the current directory. `--slug` checks the exact URL slug.
+  `--json` emits `ok`, `errors` and `warnings` with file, field and fix.
+  Errors exit 1. The original Veil card's mismatched durations warn until
+  that artwork changes.
+- `--dist dir` also checks the built description, static publisher link and
+  dot, project-local icon links, pixels, ICO sizes and any declared touch
+  icon. A missing static signature on a scripted page warns. Review rendered
+  appearance, focus and animation in a browser.
+- `--live` retries the canonical URL and checks HTTP status, HTML and image
+  content types. Optional `--rev` requires a matching
+  `<meta name="revision" content="…">` in the deployed HTML.
+- `npx yalethomas-icons` reads `public/favicon.svg` and writes
+  `public/favicon.ico` (16, 32 and 48 px) and `public/apple-touch-icon.png`
+  (160 px artwork centered on 180 px of #0e0e0d). Install Playwright in the
+  app with `npm install -D playwright` and `npx playwright install chromium`.
+
+## Project declaration
 
 Each project repository owns its public declaration at
 `.yalethomas/project.yaml`. New declarations use schema 2, which separates
@@ -50,23 +119,8 @@ as having no skills. Project URL slugs preserve their declared case, but two
 projects may not use slugs that differ only by case because their copied assets
 would collide on case-insensitive filesystems.
 
-Rebuild the aggregate manifest by scanning a directory that contains project
-repositories:
-
-```sh
-npm run manifest -- /path/to/projects
-```
-
-Rebuild mode is the default: it replaces the aggregate project list with every
-valid declaration found under the scan path. To update matching projects while
-retaining aggregate entries the scan did not match, use:
-
-```sh
-npm run manifest -- --update /path/to/projects
-```
-
-Update matching is case-insensitive by project title. Both modes store
-`projects.yaml` in canonical project-slug order, so the file stays diff-stable
+For an intentional full rebuild, use `npm run manifest -- /path/to/projects`.
+Both modes store `projects.yaml` in canonical slug order, so it stays diff-stable
 and carries no display decisions; ordering lives in `site.yaml` instead. The
 command copies declared artwork to deterministic `images/projects/<slug>.svg`
 paths and rewrites only `projects.yaml` and changed SVG copies. It does not
@@ -155,15 +209,11 @@ only from `master`.
 
 ## Custom domain and project URLs
 
-The `CNAME` file configures this user site for `yalethom.as`. In GitHub, set
-the custom domain for `y4le/y4le.github.io` to `yalethom.as`, then point the
-domain's apex DNS records at GitHub Pages. The individual project sites inherit
-that domain and are available at paths matching their repository names, such as
-`yalethom.as/graphtv/` and `yalethom.as/resume/`.
-
-Project declarations use their canonical `https://yalethom.as/<project>/`
-links. Each linked repository must have GitHub Pages enabled for its path to
-resolve.
+Project declarations use `https://yalethom.as/<slug>/`. The public host
+serves registered routes only. GitHub Pages can deploy successfully while
+the public URL still returns 404 or serves an older release. Follow
+`~/dev/infra/docs/new-project.md` to register the route, apply it and verify
+the public URL before listing a project.
 
 ## Development
 

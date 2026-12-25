@@ -1,0 +1,12 @@
+#!/usr/bin/env node
+import { homedir } from "node:os";
+import { pathToFileURL } from "node:url";
+const launcher = process.env.TAILNET_DEV_LAUNCHER ??
+  homedir() + "/.gemini/config/skills/tailnet-dev-host/assets/dev-script/node-vite/launcher.mjs";
+const { launch } = await import(pathToFileURL(launcher)).catch(error => {
+  throw new Error("Install tailnet-dev-host or set TAILNET_DEV_LAUNCHER to node-vite/launcher.mjs", { cause: error });
+});
+await launch({
+  repo: new URL("../", import.meta.url), name: "{{slug}}", path: "/{{slug}}/",
+  privatePaths: [], readyPaths: [""], loadVite: () => import("vite"),
+});

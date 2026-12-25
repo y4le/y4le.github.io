@@ -5,16 +5,25 @@
   "type": "module",
   "scripts": {
     "build": "node scripts/build.mjs",
-    "check": "node --check main.js && node --check scripts/dev.mjs && node --check scripts/dev-process.mjs && node --check scripts/favicon.mjs && node --check scripts/link-liveness.mjs && node --check scripts/project-manifest.mjs && node --check scripts/rebuild-manifest.mjs && node --test scripts/card-loading.test.mjs scripts/dev-process.test.mjs scripts/favicon.test.mjs scripts/link-liveness.test.mjs scripts/project-manifest.test.mjs scripts/rebuild-manifest.test.mjs && node scripts/favicon.mjs --check && node scripts/build.mjs --check",
+    "check": "node --check main.js && node --check scripts/dev.mjs && node --check scripts/yalethomas-icons.mjs && npm test && node scripts/favicon.mjs --check && node scripts/build.mjs --check",
     "dev": "npm run build && node scripts/dev.mjs",
     "dev:tailscale": "npm run build && node scripts/dev.mjs --tailscale",
     "favicon": "node scripts/favicon.mjs",
-    "manifest": "node scripts/rebuild-manifest.mjs"
+    "manifest": "node scripts/rebuild-manifest.mjs",
+    "test": "node --test scripts/*.test.mjs",
+    "new": "node scripts/new-project.mjs"
   },
   "engines": {
     "node": ">=22"
   },
   "dependencies": {
+    "@resvg/resvg-wasm": "^2.6.2",
+    "htmlparser2": "^10.1.0",
+    "pngjs": "^7.0.0",
     "yaml": "^2.9.0"
+  },
+  "bin": {
+    "yalethomas-check": "scripts/yalethomas-check.mjs",
+    "yalethomas-icons": "scripts/yalethomas-icons.mjs"
   }
 }
